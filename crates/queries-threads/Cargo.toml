@@ -1,0 +1,13 @@
+[package]
+name = "mochiba-queries-threads"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-wire.workspace = true
+sea-orm.workspace = true
+
+[lints]
+workspace = true

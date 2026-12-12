@@ -1,0 +1,29 @@
+# Dual-target HTTP API client: browser fetch on wasm32, reqwest natively.
+[package]
+name = "mochiba-apiclient"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-wire.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gloo-net.workspace = true
+js-sys.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["ReadableStream", "ReadableStreamDefaultReader", "ReadableStreamReadResult", "RequestCredentials", "RequestRedirect", "RequestCache"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true

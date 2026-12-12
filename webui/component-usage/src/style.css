@@ -1,0 +1,326 @@
+/* Session usage metrics, allowance bars, and disclosures — Obsidian Precision. */
+
+.usage-panel {
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    container-type: inline-size;
+}
+
+.usage-panel .usage-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.usage-panel .usage-heading h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.usage-panel .usage-heading button {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    min-height: 30px;
+    border: 0;
+    padding: 6px;
+    color: var(--muted);
+}
+
+.usage-panel .usage-heading button:hover {
+    color: var(--text);
+}
+
+.usage-panel p {
+    margin: 10px 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.usage-panel .usage-account-label {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.usage-panel .usage-notice {
+    border-left: 2px solid var(--accent);
+    padding: 6px 10px;
+    background: var(--panel);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.usage-panel .usage-observation {
+    padding: 0;
+    border: 0;
+    margin: 0;
+}
+
+.usage-panel .usage-total {
+    padding-top: 10px;
+}
+
+.usage-panel .usage-total h3 {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+}
+
+.usage-panel .usage-key-metrics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin: 12px 0 18px;
+}
+
+.usage-panel .usage-key-metrics > div {
+    min-width: 0;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.usage-panel .usage-key-metrics strong {
+    display: block;
+    font-size: clamp(16px, 6cqi, 22px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+    color: var(--text);
+}
+
+.usage-panel .usage-caption {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.usage-panel .usage-partial {
+    display: block;
+    font-size: 11px;
+    color: var(--warning);
+    font-weight: 400;
+}
+
+.usage-panel .usage-disclosure {
+    border-top: 1px solid var(--border);
+    padding: 12px 0;
+    margin: 0;
+}
+
+.usage-panel .usage-disclosure > summary {
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    list-style: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-height: 22px;
+    color: var(--text);
+}
+
+.usage-panel .usage-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.usage-panel .usage-disclosure > summary::before {
+    content: "›";
+    display: inline-block;
+    color: var(--muted);
+    transition: transform 120ms ease;
+}
+
+.usage-panel .usage-disclosure[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.usage-panel .usage-disclosure > summary > small {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.usage-panel .usage-disclosure > summary > .usage-partial {
+    color: var(--warning);
+}
+
+.usage-panel .usage-disclosure > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.usage-panel .usage-token-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    margin: 12px 0 0;
+    font-size: 12.5px;
+}
+
+.usage-panel .usage-token-rows dt {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.usage-panel .usage-token-rows dd {
+    text-align: right;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.usage-panel .usage-counting {
+    padding: 8px 0 12px;
+    border-top: 0;
+}
+
+.usage-panel .usage-counting > summary,
+.usage-panel .usage-observed-at > summary {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.usage-panel .usage-window {
+    padding: 12px 0 2px;
+}
+
+.usage-panel .usage-window-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    flex-wrap: wrap;
+}
+
+.usage-panel .usage-window-heading strong {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.usage-panel .usage-window-heading span {
+    margin-left: auto;
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+.usage-panel .usage-window progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface-active);
+    margin: 8px 0;
+    overflow: hidden;
+}
+
+.usage-panel .usage-window progress::-webkit-progress-bar {
+    background: var(--surface-active);
+    border-radius: 999px;
+}
+
+.usage-panel .usage-window progress::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 999px;
+}
+
+.usage-panel .usage-window progress::-moz-progress-bar {
+    background: var(--accent);
+    border-radius: 999px;
+}
+
+.usage-panel .usage-window small {
+    display: block;
+    color: var(--muted);
+    font-size: 11.5px;
+    margin: 4px 0;
+}
+
+.usage-panel .usage-observed-at {
+    border-top: 0;
+    padding: 10px 0 0;
+}
+
+.usage-panel .usage-rate-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.usage-panel .usage-rate-card select {
+    width: 100%;
+    max-width: 100%;
+    font-size: 12.5px;
+}
+
+.usage-panel .usage-estimates > a {
+    font-size: 12px;
+    color: var(--accent-bright);
+}
+
+.usage-panel .usage-estimates h3,
+.usage-panel .usage-stream h3 {
+    font-size: 12px;
+    margin: 16px 0 8px;
+}
+
+.usage-panel .internal-estimate strong {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.usage-panel .usage-stream {
+    padding: 0 0 12px;
+}
+
+.usage-panel .usage-stream + .usage-stream {
+    border-top: 1px solid var(--border);
+}
+
+.usage-panel .usage-stream h4 {
+    font-size: 12.5px;
+    font-weight: 500;
+    margin: 12px 0 0;
+}
+
+.usage-panel .usage-stream .usage-disclosure {
+    margin-top: 10px;
+}
+
+.usage-panel .usage-provider-charge {
+    margin-top: 16px;
+}
+
+.usage-panel .counter-scope {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .usage-panel .usage-disclosure > summary {
+        min-height: 28px;
+    }
+    .usage-panel .usage-heading button {
+        min-height: 36px;
+        min-width: 36px;
+    }
+}

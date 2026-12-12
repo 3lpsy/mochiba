@@ -1,0 +1,343 @@
+/* Voice composer controls, hands-free conversation bar, and dictation dialog. */
+
+.workbench .voice-trigger,
+.workbench .voice-conversation-trigger {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.workbench .voice-conversation-trigger.active {
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+
+.workbench .voice-conversation-trigger:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.workbench .voice-conversation-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 12.5px;
+    anchor-name: --voice-bar;
+}
+
+.workbench .voice-conversation-bar.is-capturing {
+    border-color: color-mix(in srgb, var(--success) 55%, var(--border-strong));
+}
+
+.workbench .voice-conversation-bar.is-speaking {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+}
+
+.workbench .voice-conversation-bar.is-error {
+    border-color: color-mix(in srgb, var(--danger) 55%, var(--border-strong));
+}
+
+.workbench .voice-bar-lead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 200px;
+}
+
+.workbench .voice-state-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: var(--surface-active);
+    color: var(--ink);
+}
+
+.workbench .voice-conversation-bar.is-listening .voice-state-badge {
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+
+.workbench .voice-conversation-bar.is-capturing .voice-state-badge {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.workbench .voice-conversation-bar.is-transcribing .voice-state-badge,
+.workbench .voice-conversation-bar.is-thinking .voice-state-badge {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.workbench .voice-conversation-bar.is-speaking .voice-state-badge {
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+
+.workbench .voice-conversation-bar.is-muted .voice-state-badge {
+    background: var(--surface);
+    color: var(--quiet);
+}
+
+.workbench .voice-conversation-bar.is-error .voice-state-badge {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.workbench .voice-meter {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.workbench .voice-meter-bar {
+    width: 2.5px;
+    min-height: 3px;
+    border-radius: 2px;
+    background: var(--quiet);
+    transition: height 60ms linear;
+}
+
+.workbench .voice-conversation-bar.is-listening .voice-meter-bar,
+.workbench .voice-conversation-bar.is-speaking .voice-meter-bar {
+    background: var(--accent-bright);
+}
+
+.workbench .voice-conversation-bar.is-capturing .voice-meter-bar {
+    background: var(--success);
+}
+
+.workbench .voice-bar-status {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+}
+
+.workbench .voice-conversation-bar.is-error .voice-bar-status {
+    color: var(--danger);
+    white-space: normal;
+}
+
+.workbench .voice-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.workbench .voice-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.workbench .voice-action:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+}
+
+.workbench .voice-action:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.workbench .voice-action.active {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    color: var(--accent-bright);
+}
+
+.workbench .voice-action.voice-ptt.active {
+    background: var(--success-soft);
+    border-color: color-mix(in srgb, var(--success) 50%, var(--line));
+    color: var(--success);
+}
+
+.workbench .voice-action.voice-end {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, var(--line));
+}
+
+.workbench .voice-action.voice-end:hover {
+    background: var(--danger-soft);
+}
+
+.workbench .voice-settings-trigger {
+    anchor-name: --voice-settings-btn;
+}
+
+.workbench .voice-settings-popover {
+    inset: auto 12px 170px auto;
+    width: min(300px, calc(100vw - 24px));
+    padding: 12px;
+    font-size: 12.5px;
+}
+
+.workbench .voice-settings-popover:popover-open {
+    display: grid;
+    gap: 10px;
+}
+
+@supports (position-area: top) {
+    .workbench .voice-settings-popover {
+        inset: auto;
+        position-anchor: --voice-settings-btn;
+        position-area: top span-left;
+        justify-self: end;
+        margin-bottom: 6px;
+        position-try-fallbacks: flip-inline;
+    }
+}
+
+.workbench .voice-popover-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.workbench .voice-engine-meta {
+    font-size: 11px;
+    color: var(--quiet);
+}
+
+.workbench .voice-field {
+    display: grid;
+    gap: 4px;
+    color: var(--text-secondary);
+}
+
+.workbench .voice-field select {
+    width: 100%;
+    min-width: 0;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 12.5px;
+}
+
+.workbench .voice-field input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.workbench .voice-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.workbench .voice-popover-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+}
+
+.voice-dialog {
+    color: var(--text);
+    background: var(--raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-dialog);
+    padding: 22px;
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+}
+
+.voice-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.voice-dialog h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.voice-dialog p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.voice-status {
+    min-height: 4em;
+    color: var(--text-secondary);
+}
+
+.voice-dialog footer {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.voice-dialog button {
+    min-height: 36px;
+}
+
+@media (pointer: coarse) {
+    .workbench .voice-trigger,
+    .workbench .voice-conversation-trigger {
+        min-width: 34px;
+        min-height: 34px;
+    }
+    .voice-dialog button {
+        min-height: 42px;
+    }
+}
+
+@media (max-width: 420px) {
+    .workbench .voice-trigger,
+    .workbench .voice-conversation-trigger {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        min-height: 32px;
+    }
+}

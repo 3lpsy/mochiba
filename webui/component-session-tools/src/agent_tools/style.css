@@ -1,0 +1,234 @@
+/* Session workbench Agent Tools right panel. */
+
+.agent-tools-panel {
+    min-width: 0;
+    display: grid;
+    gap: 14px;
+    padding: 4px 0 24px;
+    font-variant-numeric: tabular-nums;
+    container-type: inline-size;
+}
+
+.agent-tools-panel .at-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.agent-tools-panel .at-header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.agent-tools-panel .at-section {
+    min-width: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 8px;
+}
+
+.agent-tools-panel .at-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.agent-tools-panel .at-section h3 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+}
+
+.agent-tools-panel .at-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.agent-tools-panel .at-metric {
+    min-width: 0;
+}
+
+.agent-tools-panel .at-metric span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.agent-tools-panel .at-metric strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.agent-tools-panel .at-meta {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 12.5px;
+}
+
+.agent-tools-panel .at-meta dt {
+    color: var(--muted);
+}
+
+.agent-tools-panel .at-meta dd {
+    margin: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.agent-tools-panel .at-tool-list {
+    display: grid;
+    gap: 2px;
+}
+
+.agent-tools-panel .at-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.agent-tools-panel .at-check small {
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+}
+
+.agent-tools-panel .at-grant-form {
+    display: grid;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.agent-tools-panel .at-perm-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.agent-tools-panel .at-perm-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    color: var(--text);
+}
+
+.agent-tools-panel .at-inline-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.agent-tools-panel .at-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.agent-tools-panel .at-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+}
+
+.agent-tools-panel .at-list-main {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.agent-tools-panel .at-list-main a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.agent-tools-panel .at-list-main small {
+    color: var(--muted);
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+}
+
+.agent-tools-panel .at-audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.agent-tools-panel .at-audit-table th,
+.agent-tools-panel .at-audit-table td {
+    text-align: left;
+    padding: 5px 6px 5px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.agent-tools-panel .at-audit-table th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.agent-tools-panel .at-outcome-denied {
+    color: var(--danger, #ff6b6b);
+    font-weight: 500;
+}
+
+.agent-tools-panel .at-filter {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.agent-tools-panel .at-filter button[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.agent-tools-panel .at-muted {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.agent-tools-panel .at-error {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--danger, #ff6b6b);
+}
+
+@container (max-width: 340px) {
+    .agent-tools-panel .at-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .agent-tools-panel .at-check small {
+        display: none;
+    }
+}

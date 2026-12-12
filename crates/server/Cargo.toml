@@ -1,0 +1,46 @@
+[package]
+name = "mochiba-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+# Tracing uses the library name in operator-configured log filters.
+[lib]
+name = "gatehouse_server"
+
+[dependencies]
+gatehouse-trace-context.workspace = true
+axum.workspace = true
+gatehouse-identity.workspace = true
+gatehouse-oidc.workspace = true
+gatehouse-store.workspace = true
+gatehouse-vault.workspace = true
+gatehouse-wire.workspace = true
+mochiba-accounts.workspace = true
+mochiba-agent-tools-store.workspace = true
+mochiba-backup.workspace = true
+mochiba-delegations.workspace = true
+mochiba-filesystem.workspace = true
+mochiba-followups.workspace = true
+mochiba-forge.workspace = true
+mochiba-gateway.workspace = true
+mochiba-goals.workspace = true
+mochiba-http-lifecycle.workspace = true
+mochiba-notification-delivery.workspace = true
+mochiba-router.workspace = true
+mochiba-seed.workspace = true
+mochiba-session-attachments.workspace = true
+mochiba-source-control.workspace = true
+mochiba-state.workspace = true
+mochiba-transcription.workspace = true
+mochiba-workers.workspace = true
+mochiba-workflows.workspace = true
+mochiba-workspaces.workspace = true
+notifications.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

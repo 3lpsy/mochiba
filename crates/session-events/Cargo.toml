@@ -1,0 +1,23 @@
+[package]
+name = "mochiba-session-events"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-wire.workspace = true
+mochiba-agent-tools-store.workspace = true
+mochiba-checkpoint.workspace = true
+mochiba-conversations.workspace = true
+mochiba-delegations.workspace = true
+mochiba-guards.workspace = true
+mochiba-notification-delivery.workspace = true
+mochiba-state.workspace = true
+mochiba-workspaces.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

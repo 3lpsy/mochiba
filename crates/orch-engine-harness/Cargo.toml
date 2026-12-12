@@ -1,0 +1,21 @@
+[package]
+name = "mochiba-orch-engine-harness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# The forge-ci bundle harness behind the test-engines gate: one case per container engine.
+[[bin]]
+name = "orch-engine-harness"
+path = "src/main.rs"
+
+[dependencies]
+orch-docker.workspace = true
+orch-runtime.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

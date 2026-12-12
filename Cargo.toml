@@ -1,0 +1,435 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/accounts",
+    "crates/agent-tools",
+    "crates/agent-tools-store",
+    "crates/backup",
+    "crates/conversations",
+    "crates/delegations",
+    "crates/editor",
+    "crates/egress-engine",
+    "crates/enrollment",
+    "crates/errors",
+    "crates/extractors",
+    "crates/filesystem",
+    "crates/followups",
+    "crates/gateway",
+    "crates/goal-store",
+    "crates/goals",
+    "crates/guards",
+    "crates/handlers",
+    "crates/handlers-sessions",
+    "crates/http-lifecycle",
+    "crates/networking",
+    "crates/notification-delivery",
+    "crates/preview",
+    "crates/providers",
+    "crates/router",
+    "crates/routes",
+    "crates/server-tests",
+    "crates/session-attachments",
+    "crates/session-commands",
+    "crates/session-events",
+    "crates/session-images",
+    "crates/session-links",
+    "crates/sessions",
+    "crates/skills",
+    "crates/source-control",
+    "crates/state",
+    "crates/terminal",
+    "crates/testkit",
+    "crates/workers",
+    "crates/workflows",
+    "crates/workspaces",
+    "crates/wire-workers",
+    "crates/wire-workflows",
+    "crates/deployer-libvirt",
+    "crates/deployer-kubernetes",
+    "crates/deployer-firemage",
+    "crates/deployer-firecracker",
+    "crates/deployer-container",
+    "crates/deployer-ssh",
+    "crates/deployer-external",
+    "crates/deployer-aws",
+    "crates/deployer-boat",
+    "crates/deployer-oci",
+    "crates/deployer",
+    "crates/telemetry",
+    "crates/trace-context",
+    "crates/transcription",
+    "webui/logging",
+    "webui/provider-api",
+    "webui/provider-rum",
+    "crates/workspace",
+    "crates/tunnel",
+    "crates/conversation",
+    "crates/checkpoint",
+    "crates/goal",
+    "crates/api",
+    "crates/apiclient",
+    "crates/ui-fixtures",
+    "crates/cli",
+    "crates/orch-git",
+    "crates/forge",
+    "crates/file-diff",
+    "crates/orch-workspace-git",
+    "crates/orch-editor",
+    "crates/logging",
+    "crates/orch-logging",
+    "webui/app",
+    "webui/command-palette",
+    "webui/followups",
+    "webui/appearance",
+    "webui/composer-voice",
+    "webui/api",
+    "webui/workflows",
+    "webui/model",
+    "webui/view-terminal",
+    "webui/page-settings",
+    "webui/component-icons",
+    "webui/component-media",
+    "webui/component-mermaid",
+    "webui/component-ui",
+    "webui/component-panel-resize",
+    "webui/provider-workbench",
+    "webui/component-attachments",
+    "webui/component-workspace-picker",
+    "webui/component-usage",
+    "webui/component-requests",
+    "webui/component-composer-controls",
+    "webui/component-composer-mentions",
+    "webui/component-agent-switch",
+    "webui/component-session-tools",
+    "webui/component-composer",
+    "webui/component-transcript",
+    "webui/component-changes",
+    "webui/component-egress-monitor",
+    "webui/component-files",
+    "webui/component-workbench-chrome",
+    "webui/settings-core",
+    "webui/view-settings-account",
+    "webui/view-settings-agents",
+    "webui/view-settings-infra",
+    "crates/oidc",
+    "crates/server",
+    "crates/gatehouse",
+    "crates/wire",
+    "crates/vault",
+    "crates/secret-providers",
+    "crates/seed",
+    "crates/removal",
+    "crates/notifications",
+    "crates/queries-threads",
+    "crates/orm",
+    "crates/migrations",
+    "crates/store",
+    "crates/identity",
+    "crates/private-files",
+    "crates/orch-assets",
+    "crates/orch-filesystem",
+    "crates/orch-mcp",
+    "crates/orch-network",
+    "crates/orch-secrets",
+    "crates/orch-usage",
+    "crates/orch-config",
+    "crates/orch-control",
+    "crates/orch-antigravity",
+    "crates/orch-acp",
+    "crates/orch-acp-wire",
+    "crates/orch-codex",
+    "crates/orch-codex-wire",
+    "crates/orch-claude",
+    "crates/orch-claude-wire",
+    "crates/orch-core",
+    "crates/orch-terminal",
+    "crates/terminal-history",
+    "crates/orch-docker",
+    "crates/orch-engine-harness",
+    "crates/orch-kubernetes",
+    "crates/orch-podman",
+    "crates/orch-driver",
+    "crates/orch-image-ref",
+    "crates/orch-jsonl",
+    "crates/orch-opencode",
+    "crates/orch-opencode-wire",
+    "crates/orch-runtime",
+    "crates/orch-runtime-local",
+    "crates/orch-bwrap",
+    "crates/orch-firecracker",
+    "crates/orch-firemage",
+    "crates/orch-libvirt",
+    "crates/orch-testkit",
+    "crates/compose-check",
+    "crates/runtime-check",
+    "crates/orch",
+]
+
+[workspace.package]
+version = "0.6.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+mochiba-accounts = { path = "crates/accounts" }
+mochiba-agent-tools = { path = "crates/agent-tools" }
+mochiba-agent-tools-store = { path = "crates/agent-tools-store" }
+mochiba-apiclient = { path = "crates/apiclient" }
+mochiba-ui-fixtures = { path = "crates/ui-fixtures" }
+mochiba-backup = { path = "crates/backup" }
+mochiba-conversations = { path = "crates/conversations" }
+mochiba-delegations = { path = "crates/delegations" }
+mochiba-editor = { path = "crates/editor" }
+mochiba-egress-engine = { path = "crates/egress-engine" }
+mochiba-enrollment = { path = "crates/enrollment" }
+mochiba-errors = { path = "crates/errors" }
+mochiba-extractors = { path = "crates/extractors" }
+mochiba-filesystem = { path = "crates/filesystem" }
+mochiba-followups = { path = "crates/followups" }
+mochiba-gateway = { path = "crates/gateway" }
+mochiba-goal-store = { path = "crates/goal-store" }
+mochiba-goals = { path = "crates/goals" }
+mochiba-guards = { path = "crates/guards" }
+mochiba-handlers = { path = "crates/handlers" }
+mochiba-handlers-sessions = { path = "crates/handlers-sessions" }
+mochiba-http-lifecycle = { path = "crates/http-lifecycle" }
+mochiba-networking = { path = "crates/networking" }
+mochiba-notification-delivery = { path = "crates/notification-delivery" }
+mochiba-preview = { path = "crates/preview" }
+mochiba-private-files = { path = "crates/private-files" }
+mochiba-providers = { path = "crates/providers" }
+mochiba-removal = { path = "crates/removal" }
+mochiba-router = { path = "crates/router" }
+mochiba-routes = { path = "crates/routes" }
+mochiba-seed = { path = "crates/seed" }
+mochiba-session-attachments = { path = "crates/session-attachments" }
+mochiba-session-commands = { path = "crates/session-commands" }
+mochiba-session-events = { path = "crates/session-events" }
+mochiba-session-images = { path = "crates/session-images" }
+mochiba-session-links = { path = "crates/session-links" }
+mochiba-sessions = { path = "crates/sessions" }
+mochiba-skills = { path = "crates/skills" }
+mochiba-source-control = { path = "crates/source-control" }
+mochiba-state = { path = "crates/state" }
+mochiba-terminal = { path = "crates/terminal" }
+mochiba-testkit = { path = "crates/testkit" }
+mochiba-tunnel = { path = "crates/tunnel" }
+mochiba-workers = { path = "crates/workers" }
+mochiba-workflows = { path = "crates/workflows" }
+mochiba-workspaces = { path = "crates/workspaces" }
+mochiba-file-diff = {path="crates/file-diff"}
+mochiba-forge = {path="crates/forge"}
+wire-workflows = { package = "mochiba-wire-workflows", path = "crates/wire-workflows" }
+wire-workers = { package = "mochiba-wire-workers", path = "crates/wire-workers" }
+deployer-libvirt = { package = "mochiba-deployer-libvirt", path = "crates/deployer-libvirt" }
+deployer-kubernetes = { package = "mochiba-deployer-kubernetes", path = "crates/deployer-kubernetes" }
+deployer-firemage = { package = "mochiba-deployer-firemage", path = "crates/deployer-firemage" }
+deployer-firecracker = { package = "mochiba-deployer-firecracker", path = "crates/deployer-firecracker" }
+deployer-container = { package = "mochiba-deployer-container", path = "crates/deployer-container" }
+deployer-ssh = { package = "mochiba-deployer-ssh", path = "crates/deployer-ssh" }
+deployer-external = { package = "mochiba-deployer-external", path = "crates/deployer-external" }
+deployer-aws = { package = "mochiba-deployer-aws", path = "crates/deployer-aws" }
+deployer-boat = { package = "mochiba-deployer-boat", path = "crates/deployer-boat" }
+deployer-oci = { package = "mochiba-deployer-oci", path = "crates/deployer-oci" }
+deployer = { package = "mochiba-deployer", path = "crates/deployer" }
+gatehouse-goal = { package = "mochiba-goal", path = "crates/goal" }
+mochiba-checkpoint = { path = "crates/checkpoint" }
+ignore = "0.4"
+gatehouse-api = { package = "mochiba-api", path = "crates/api" }
+gatehouse-cli = { package = "mochiba-cli", path = "crates/cli" }
+gatehouse-conversation = { package = "mochiba-conversation", path = "crates/conversation" }
+gatehouse-identity = { package = "mochiba-identity", path = "crates/identity" }
+gatehouse-logging = { package = "mochiba-logging", path = "crates/logging" }
+gatehouse-migrations = { package = "mochiba-migrations", path = "crates/migrations" }
+gatehouse-oidc = { package = "mochiba-oidc", path = "crates/oidc" }
+gatehouse-orch = { package = "mochiba-orch", path = "crates/orch" }
+gatehouse-orm = { package = "mochiba-orm", path = "crates/orm" }
+gatehouse-server = { package = "mochiba-server", path = "crates/server" }
+gatehouse-store = { package = "mochiba-store", path = "crates/store" }
+gatehouse-telemetry = { package = "mochiba-telemetry", path = "crates/telemetry" }
+mochiba-transcription = { path = "crates/transcription" }
+gatehouse-trace-context = { package = "mochiba-trace-context", path = "crates/trace-context" }
+queries-threads = {package = "mochiba-queries-threads", path = "crates/queries-threads"}
+notifications = { package = "mochiba-notifications", path = "crates/notifications" }
+secret-providers = { package = "mochiba-secret-providers", path = "crates/secret-providers" }
+gatehouse-vault = { package = "mochiba-vault", path = "crates/vault" }
+mochiba-webui-composer-voice = { path = "webui/composer-voice" }
+mochiba-webui-appearance = {path = "webui/appearance"}
+mochiba-webui-followups = { path = "webui/followups" }
+mochiba-webui-command-palette = { path = "webui/command-palette" }
+gatehouse-webui-api = { package = "mochiba-webui-api", path = "webui/api" }
+mochiba-webui-workflows = { path = "webui/workflows" }
+gatehouse-webui-logging = { package = "mochiba-webui-logging", path = "webui/logging" }
+gatehouse-webui-model = { package = "mochiba-webui-model", path = "webui/model" }
+mochiba-webui-provider-api = { path = "webui/provider-api" }
+gatehouse-webui-provider-rum = { package = "mochiba-webui-provider-rum", path = "webui/provider-rum" }
+gatehouse-webui-settings = { package = "mochiba-webui-page-settings", path = "webui/page-settings" }
+mochiba-webui-component-icons = { path = "webui/component-icons" }
+mochiba-webui-component-media = { path = "webui/component-media" }
+mochiba-webui-component-mermaid = { path = "webui/component-mermaid" }
+mochiba-webui-component-ui = { path = "webui/component-ui" }
+mochiba-webui-component-panel-resize = { path = "webui/component-panel-resize" }
+mochiba-webui-provider-workbench = { path = "webui/provider-workbench" }
+mochiba-webui-component-attachments = { path = "webui/component-attachments" }
+mochiba-webui-component-workspace-picker = { path = "webui/component-workspace-picker" }
+mochiba-webui-component-usage = { path = "webui/component-usage" }
+mochiba-webui-component-requests = { path = "webui/component-requests" }
+mochiba-webui-component-composer-controls = { path = "webui/component-composer-controls" }
+mochiba-webui-component-composer-mentions = { path = "webui/component-composer-mentions" }
+mochiba-webui-component-agent-switch = { path = "webui/component-agent-switch" }
+mochiba-webui-component-session-tools = { path = "webui/component-session-tools" }
+mochiba-webui-component-composer = { path = "webui/component-composer" }
+mochiba-webui-component-transcript = { path = "webui/component-transcript" }
+mochiba-webui-component-changes = { path = "webui/component-changes" }
+mochiba-webui-component-egress-monitor = { path = "webui/component-egress-monitor" }
+mochiba-webui-component-files = { path = "webui/component-files" }
+mochiba-webui-component-workbench-chrome = { path = "webui/component-workbench-chrome" }
+mochiba-webui-settings-core = { path = "webui/settings-core" }
+mochiba-webui-view-settings-account = { path = "webui/view-settings-account" }
+mochiba-webui-view-settings-agents = { path = "webui/view-settings-agents" }
+mochiba-webui-view-settings-infra = { path = "webui/view-settings-infra" }
+gatehouse-webui-terminal = { package = "mochiba-webui-view-terminal", path = "webui/view-terminal" }
+gatehouse-wire = { package = "mochiba-wire", path = "crates/wire" }
+gatehouse-workspace = { package = "mochiba-workspace", path = "crates/workspace" }
+orch-assets = { package = "mochiba-orch-assets", path = "crates/orch-assets" }
+orch-claude = { package = "mochiba-orch-claude", path = "crates/orch-claude" }
+orch-claude-wire = { package = "mochiba-orch-claude-wire", path = "crates/orch-claude-wire" }
+orch-acp = { package = "mochiba-orch-acp", path = "crates/orch-acp" }
+orch-acp-wire = { package="mochiba-orch-acp-wire", path="crates/orch-acp-wire" }
+orch-antigravity = { package = "mochiba-orch-antigravity", path = "crates/orch-antigravity" }
+orch-codex = { package = "mochiba-orch-codex", path = "crates/orch-codex" }
+orch-codex-wire = { package = "mochiba-orch-codex-wire", path = "crates/orch-codex-wire" }
+orch-config = { package = "mochiba-orch-config", path = "crates/orch-config" }
+orch-control = { package = "mochiba-orch-control", path = "crates/orch-control" }
+orch-core = { package = "mochiba-orch-core", path = "crates/orch-core" }
+orch-docker = { package = "mochiba-orch-docker", path = "crates/orch-docker" }
+orch-driver = { package = "mochiba-orch-driver", path = "crates/orch-driver" }
+orch-editor = { package = "mochiba-orch-editor", path = "crates/orch-editor" }
+orch-filesystem = { package = "mochiba-orch-filesystem", path = "crates/orch-filesystem" }
+orch-git = { package = "mochiba-orch-git", path = "crates/orch-git" }
+orch-image-ref = { package = "mochiba-orch-image-ref", path = "crates/orch-image-ref" }
+orch-jsonl = { package = "mochiba-orch-jsonl", path = "crates/orch-jsonl" }
+orch-kubernetes = { package = "mochiba-orch-kubernetes", path = "crates/orch-kubernetes" }
+orch-logging = { package = "mochiba-orch-logging", path = "crates/orch-logging" }
+orch-mcp = { package = "mochiba-orch-mcp", path = "crates/orch-mcp" }
+orch-network = { package = "mochiba-orch-network", path = "crates/orch-network" }
+orch-opencode = { package = "mochiba-orch-opencode", path = "crates/orch-opencode" }
+orch-opencode-wire = { package = "mochiba-orch-opencode-wire", path = "crates/orch-opencode-wire" }
+orch-podman = { package = "mochiba-orch-podman", path = "crates/orch-podman" }
+orch-runtime = { package = "mochiba-orch-runtime", path = "crates/orch-runtime" }
+orch-bwrap = { package = "mochiba-orch-bwrap", path = "crates/orch-bwrap" }
+orch-firecracker = { package = "mochiba-orch-firecracker", path = "crates/orch-firecracker" }
+orch-firemage = { package = "mochiba-orch-firemage", path = "crates/orch-firemage" }
+orch-libvirt = { package = "mochiba-orch-libvirt", path = "crates/orch-libvirt" }
+orch-runtime-local = { package = "mochiba-orch-runtime-local", path = "crates/orch-runtime-local" }
+orch-secrets = { package = "mochiba-orch-secrets", path = "crates/orch-secrets" }
+terminal-history = { package = "mochiba-terminal-history", path = "crates/terminal-history" }
+orch-terminal = { package = "mochiba-orch-terminal", path = "crates/orch-terminal" }
+orch-testkit = { package = "mochiba-orch-testkit", path = "crates/orch-testkit" }
+orch-usage = { package = "mochiba-orch-usage", path = "crates/orch-usage" }
+orch-workspace-git = { package = "mochiba-orch-workspace-git", path = "crates/orch-workspace-git" }
+
+dioxus = { version = "0.7", features = ["web", "router", "document"] }
+wasm-bindgen = "=0.2.125"
+wasm-bindgen-futures = "0.4"
+web-sys = "0.3"
+js-sys = "0.3"
+gloo-net = { version = "0.6", features = ["http"] }
+gloo-timers = { version = "0.3", features = ["futures"] }
+vt100 = "0.16"
+
+sea-orm = { version = "1.1", default-features = false, features = ["macros", "sqlx-postgres", "sqlx-sqlite", "runtime-tokio-rustls", "with-json"] }
+sea-orm-migration = { version = "1.1", default-features = false, features = ["sqlx-postgres", "sqlx-sqlite", "runtime-tokio-rustls"] }
+tonic = { version = "0.14", features = ["tls-ring"] }
+tonic-prost = "0.14"
+prost = "0.14"
+tokio-stream = { version = "0.1", features = ["net"] }
+async-trait = "0.1"
+bytes = "1"
+clap = { version = "4", features = ["derive", "env"] }
+futures-util = "0.3"
+base64 = "0.22"
+eventsource-stream = "0.2"
+getrandom = "0.3"
+hex = "0.4"
+libc = "0.2"
+nix = { version = "0.30", features = ["process", "resource", "signal", "user", "net"] }
+reqwest = { version = "0.12", default-features = false, features = ["http2", "json", "rustls-tls", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+semver = "1"
+similar = "2"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+url = { version = "2", features = ["serde"] }
+uuid = { version = "1", features = ["serde", "v7", "js"] }
+zeroize = "1"
+aes-gcm = "0.10"
+argon2 = "0.5"
+axum = "0.8"
+flate2 = "1"
+http = "1"
+http-body = "1"
+http-body-util = "0.1"
+httparse = "1"
+hyper = "1"
+hyper-util = "0.1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+openidconnect = { version = "4.0.1", default-features = false }
+opentelemetry = { version = "=0.33.1", default-features = false, features = ["trace"] }
+opentelemetry-proto = { version = "=0.33.1", default-features = false, features = ["gen-tonic-messages", "trace"] }
+opentelemetry_sdk = { version = "=0.33.1", default-features = false, features = ["trace"] }
+pulldown-cmark = { version = "0.13.4", default-features = false, features = ["html"] }
+rcgen = "0.14"
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile = "2"
+subtle = "2"
+tar = "0.4"
+thirtyfour = { version = "=0.37.4", default-features = false, features = ["reqwest", "cdp"] }
+time = "0.3"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tokio-util = { version = "0.7", features = ["rt", "io"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+tracing-wasm = "0.2"
+webpki-roots = "1"
+x509-parser = "0.18"
+
+# Unsafe code is allowed only where a C interface needs it, item by item.
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+# Small wasm for the UI; panic=abort drops the unwinding machinery.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+panic = "abort"
+lto = true
+codegen-units = 1
+strip = true
+
+# Fast incremental wasm build for local previews and screenshot captures.
+[profile.wasm-preview]
+inherits = "dev"
+opt-level = 1
+debug = false
+debug-assertions = false
+incremental = true

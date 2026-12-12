@@ -1,0 +1,27 @@
+[package]
+name = "mochiba-delegations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-trace-context.workspace = true
+futures-util.workspace = true
+gatehouse-conversation.workspace = true
+gatehouse-store.workspace = true
+gatehouse-wire.workspace = true
+mochiba-accounts.workspace = true
+mochiba-conversations.workspace = true
+mochiba-session-commands.workspace = true
+mochiba-sessions.workspace = true
+mochiba-state.workspace = true
+mochiba-workers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+wire-workers.workspace = true
+
+[lints]
+workspace = true

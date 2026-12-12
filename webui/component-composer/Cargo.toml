@@ -1,0 +1,30 @@
+[package]
+name = "mochiba-webui-component-composer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-webui-model.workspace = true
+gatehouse-wire.workspace = true
+gloo-timers.workspace = true
+mochiba-webui-component-agent-switch.workspace = true
+mochiba-webui-component-attachments.workspace = true
+mochiba-webui-component-composer-controls.workspace = true
+mochiba-webui-component-composer-mentions.workspace = true
+mochiba-webui-component-icons.workspace = true
+mochiba-webui-component-requests.workspace = true
+mochiba-webui-component-workspace-picker.workspace = true
+mochiba-webui-composer-voice.workspace = true
+mochiba-webui-followups.workspace = true
+mochiba-webui-provider-workbench.workspace = true
+mochiba-webui-settings-core.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["ClipboardEvent", "DataTransfer", "Document", "DragEvent", "Element", "Event", "FileList", "HtmlElement", "HtmlInputElement", "Window"] }
+
+[lints]
+workspace = true

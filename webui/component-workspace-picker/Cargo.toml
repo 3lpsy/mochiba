@@ -1,0 +1,20 @@
+[package]
+name = "mochiba-webui-component-workspace-picker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+futures-util.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-wire.workspace = true
+mochiba-webui-component-icons.workspace = true
+mochiba-webui-settings-core.workspace = true
+mochiba-webui-view-settings-infra.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Document", "DomRect", "Element", "HtmlDialogElement", "HtmlElement", "Window"] }
+
+[lints]
+workspace = true

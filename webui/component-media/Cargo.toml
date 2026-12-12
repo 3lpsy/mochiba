@@ -1,0 +1,18 @@
+[package]
+name = "mochiba-webui-component-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-wire.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["Clipboard", "Navigator", "Window"] }
+
+[lints]
+workspace = true

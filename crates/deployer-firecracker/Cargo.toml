@@ -1,0 +1,31 @@
+[package]
+name = "mochiba-deployer-firecracker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+deployer.workspace = true
+deployer-oci.workspace = true
+hex.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+hyper = { workspace = true, features = ["client", "http1"] }
+hyper-util = { workspace = true, features = ["tokio"] }
+nix = { workspace = true, features = ["fs"] }
+orch-image-ref.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+hyper = { workspace = true, features = ["client", "http1", "server"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

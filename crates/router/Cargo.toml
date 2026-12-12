@@ -1,0 +1,43 @@
+[package]
+name = "mochiba-router"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+axum.workspace = true
+gatehouse-telemetry.workspace = true
+gatehouse-trace-context.workspace = true
+gatehouse-logging.workspace = true
+mochiba-extractors.workspace = true
+mochiba-routes.workspace = true
+mochiba-state.workspace = true
+serde_json.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+gatehouse-conversation.workspace = true
+gatehouse-wire.workspace = true
+http-body-util.workspace = true
+mochiba-accounts.workspace = true
+mochiba-agent-tools-store.workspace = true
+mochiba-gateway = { workspace = true, features = ["test-support"] }
+mochiba-session-commands.workspace = true
+mochiba-session-events.workspace = true
+mochiba-sessions.workspace = true
+mochiba-terminal.workspace = true
+mochiba-testkit.workspace = true
+mochiba-transcription.workspace = true
+notifications.workspace = true
+orch-control.workspace = true
+ring.workspace = true
+tempfile.workspace = true
+terminal-history.workspace = true
+tokio.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true

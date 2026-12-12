@@ -1,0 +1,28 @@
+[package]
+name = "mochiba-webui-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+futures-util.workspace = true
+wire-workflows.workspace = true
+uuid.workspace = true
+wire-workers.workspace = true
+gatehouse-goal.workspace = true
+gatehouse-workspace.workspace = true
+gatehouse-conversation.workspace = true
+gatehouse-wire.workspace = true
+mochiba-apiclient.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Blob", "Event", "EventSource", "EventSourceInit", "EventTarget", "MessageEvent", "ProgressEvent", "XmlHttpRequest", "XmlHttpRequestEventTarget", "XmlHttpRequestUpload"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,107 @@
+[package]
+name = "mochiba-server-tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[dev-dependencies]
+async-trait.workspace = true
+axum.workspace = true
+base64.workspace = true
+bytes.workspace = true
+deployer.workspace = true
+flate2.workspace = true
+gatehouse-conversation.workspace = true
+gatehouse-goal.workspace = true
+gatehouse-identity.workspace = true
+gatehouse-migrations.workspace = true
+gatehouse-orch.workspace = true
+gatehouse-store.workspace = true
+gatehouse-vault.workspace = true
+gatehouse-wire.workspace = true
+gatehouse-workspace.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+http-body-util.workspace = true
+hyper-util = { workspace = true, features = ["server-auto", "service", "tokio"] }
+image.workspace = true
+mochiba-accounts.workspace = true
+mochiba-apiclient.workspace = true
+mochiba-checkpoint.workspace = true
+mochiba-conversations.workspace = true
+mochiba-delegations.workspace = true
+mochiba-egress-engine.workspace = true
+mochiba-enrollment.workspace = true
+mochiba-errors.workspace = true
+mochiba-filesystem.workspace = true
+mochiba-followups.workspace = true
+mochiba-forge.workspace = true
+mochiba-gateway = { workspace = true, features = ["test-support"] }
+mochiba-goals.workspace = true
+mochiba-guards.workspace = true
+mochiba-networking.workspace = true
+mochiba-notification-delivery.workspace = true
+mochiba-providers.workspace = true
+mochiba-removal.workspace = true
+mochiba-router.workspace = true
+mochiba-session-attachments.workspace = true
+mochiba-session-commands.workspace = true
+mochiba-session-events.workspace = true
+mochiba-session-images.workspace = true
+mochiba-sessions.workspace = true
+mochiba-skills.workspace = true
+mochiba-source-control.workspace = true
+mochiba-state.workspace = true
+mochiba-terminal.workspace = true
+mochiba-testkit.workspace = true
+mochiba-workers.workspace = true
+mochiba-workflows.workspace = true
+mochiba-workspaces.workspace = true
+notifications.workspace = true
+orch-assets.workspace = true
+orch-claude.workspace = true
+orch-control.workspace = true
+orch-core.workspace = true
+orch-docker.workspace = true
+orch-driver.workspace = true
+orch-filesystem.workspace = true
+orch-firecracker.workspace = true
+orch-kubernetes.workspace = true
+orch-libvirt.workspace = true
+orch-network.workspace = true
+orch-podman.workspace = true
+orch-runtime.workspace = true
+orch-secrets.workspace = true
+orch-terminal.workspace = true
+orch-testkit.workspace = true
+orch-workspace-git.workspace = true
+queries-threads.workspace = true
+rcgen.workspace = true
+reqwest.workspace = true
+ring.workspace = true
+rustls.workspace = true
+rustls-pemfile.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tar.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-stream.workspace = true
+tonic.workspace = true
+tower.workspace = true
+url.workspace = true
+uuid.workspace = true
+wire-workers.workspace = true
+wire-workflows.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,23 @@
+[package]
+name = "mochiba-session-commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-trace-context.workspace = true
+gatehouse-store.workspace = true
+gatehouse-wire.workspace = true
+mochiba-conversations.workspace = true
+mochiba-providers.workspace = true
+mochiba-session-attachments.workspace = true
+mochiba-session-images.workspace = true
+mochiba-sessions.workspace = true
+mochiba-state.workspace = true
+mochiba-workspaces.workspace = true
+orch-control.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

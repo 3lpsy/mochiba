@@ -1,0 +1,18 @@
+[package]
+name = "mochiba-enrollment"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-identity.workspace = true
+gatehouse-wire.workspace = true
+mochiba-agent-tools-store.workspace = true
+mochiba-guards.workspace = true
+mochiba-state.workspace = true
+orch-control.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

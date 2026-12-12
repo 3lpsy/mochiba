@@ -1,0 +1,16 @@
+[package]
+name = "mochiba-session-images"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+gatehouse-wire.workspace = true
+image.workspace = true
+mochiba-state.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,16 @@
+[package]
+name = "mochiba-orch-git"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+gatehouse-wire.workspace = true
+tokio.workspace = true
+nix.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,23 @@
+[package]
+name = "mochiba-webui-provider-workbench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+dioxus.workspace = true
+futures-util.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-wire.workspace = true
+gloo-timers.workspace = true
+js-sys.workspace = true
+mochiba-webui-component-media.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["BeforeUnloadEvent", "Event", "History", "Location", "Storage", "Window"] }
+
+[lints]
+workspace = true

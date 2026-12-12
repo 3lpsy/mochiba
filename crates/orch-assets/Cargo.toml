@@ -1,0 +1,22 @@
+[package]
+name = "mochiba-orch-assets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+orch-secrets.workspace = true
+orch-filesystem.workspace = true
+orch-runtime.workspace = true
+gatehouse-wire.workspace = true
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

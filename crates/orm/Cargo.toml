@@ -1,0 +1,12 @@
+[package]
+name = "mochiba-orm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+sea-orm.workspace = true
+
+[lints]
+workspace = true

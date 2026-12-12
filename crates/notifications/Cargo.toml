@@ -1,0 +1,32 @@
+[package]
+name = "mochiba-notifications"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-trace-context.workspace = true
+base64.workspace = true
+gatehouse-wire.workspace = true
+hex.workspace = true
+http.workspace = true
+libc.workspace = true
+mochiba-private-files.workspace = true
+reqwest.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+url.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+axum.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

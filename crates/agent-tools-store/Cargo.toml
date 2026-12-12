@@ -1,0 +1,27 @@
+[package]
+name = "mochiba-agent-tools-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-store.workspace = true
+gatehouse-wire.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+mochiba-accounts.workspace = true
+mochiba-state.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+subtle.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+gatehouse-identity.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

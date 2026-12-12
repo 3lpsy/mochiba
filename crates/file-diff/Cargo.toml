@@ -1,0 +1,11 @@
+[package]
+name = "mochiba-file-diff"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+publish = false
+[dependencies]
+similar.workspace = true
+tokio.workspace = true
+[lints]
+workspace = true

@@ -1,0 +1,35 @@
+[package]
+name = "mochiba-workflows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-trace-context.workspace = true
+base64.workspace = true
+gatehouse-conversation.workspace = true
+gatehouse-store.workspace = true
+gatehouse-vault.workspace = true
+gatehouse-wire.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+mochiba-accounts.workspace = true
+mochiba-conversations.workspace = true
+mochiba-session-commands.workspace = true
+mochiba-sessions.workspace = true
+mochiba-state.workspace = true
+mochiba-workers.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+wire-workers.workspace = true
+wire-workflows.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

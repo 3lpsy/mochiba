@@ -1,0 +1,19 @@
+[package]
+name = "mochiba-webui-command-palette"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-webui-api.workspace = true
+gatehouse-wire.workspace = true
+dioxus.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+gloo-timers.workspace = true
+wasm-bindgen.workspace = true
+web-sys = {workspace=true,features=["Window","Document","Element","KeyboardEvent","Storage","EventTarget","ScrollIntoViewOptions","ScrollLogicalPosition","HtmlElement","HtmlDialogElement"]}
+
+[lints]
+workspace = true

@@ -1,0 +1,123 @@
+/* External MCP server catalog, detail, and form layout: Obsidian Precision. */
+
+.settings .mcp-catalog-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.settings .mcp-catalog-table th,
+.settings .mcp-catalog-table td {
+    padding: 9px 10px 9px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.settings .mcp-catalog-table th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.settings .mcp-server-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    color: var(--text);
+}
+
+.settings .mcp-server-link:hover {
+    background: transparent;
+    color: var(--accent-bright);
+}
+
+.settings .mcp-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.settings .mcp-status-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    align-items: center;
+}
+
+.settings .mcp-status-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.settings .mcp-status-approved {
+    border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+    color: var(--success);
+}
+
+.settings .mcp-status-pending {
+    border-color: color-mix(in srgb, var(--warn, #e0a84b) 45%, var(--border));
+    color: var(--warn, #e0a84b);
+}
+
+.settings .mcp-status-disabled {
+    color: var(--muted);
+}
+
+.settings .mcp-transport-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.settings .mcp-transport-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.settings .mcp-binding-row {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(180px, 1.3fr) auto;
+    gap: 10px;
+    align-items: end;
+    padding: 10px 12px;
+    margin: 8px 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.settings .mcp-binding-row.mcp-header-row {
+    grid-template-columns: minmax(130px, 1fr) minmax(120px, 0.8fr) minmax(180px, 1.3fr) auto;
+}
+
+.settings .mcp-inline-errors {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--danger);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+@container settings (max-width: 700px) {
+    .settings .mcp-binding-row,
+    .settings .mcp-binding-row.mcp-header-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

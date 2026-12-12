@@ -1,0 +1,19 @@
+[package]
+name = "mochiba-extractors"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+axum.workspace = true
+gatehouse-trace-context.workspace = true
+mochiba-accounts.workspace = true
+mochiba-agent-tools-store.workspace = true
+mochiba-state.workspace = true
+subtle.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

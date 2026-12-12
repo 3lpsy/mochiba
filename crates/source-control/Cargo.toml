@@ -1,0 +1,32 @@
+[package]
+name = "mochiba-source-control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+gatehouse-store.workspace = true
+gatehouse-vault.workspace = true
+gatehouse-wire.workspace = true
+gatehouse-workspace.workspace = true
+mochiba-accounts.workspace = true
+mochiba-conversations.workspace = true
+mochiba-filesystem.workspace = true
+mochiba-forge.workspace = true
+mochiba-sessions.workspace = true
+mochiba-state.workspace = true
+mochiba-workspaces.workspace = true
+orch-control.workspace = true
+orch-workspace-git.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

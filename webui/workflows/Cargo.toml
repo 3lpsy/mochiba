@@ -1,0 +1,22 @@
+[package]
+name = "mochiba-webui-workflows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-wire.workspace = true
+wire-workflows.workspace = true
+gloo-timers.workspace = true
+js-sys.workspace = true
+wasm-bindgen.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["Clipboard", "Location", "Navigator", "Window"] }
+
+[lints]
+workspace = true

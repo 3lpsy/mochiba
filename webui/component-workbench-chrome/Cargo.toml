@@ -1,0 +1,23 @@
+[package]
+name = "mochiba-webui-component-workbench-chrome"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+futures-util.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-webui-terminal.workspace = true
+gatehouse-wire.workspace = true
+gloo-timers.workspace = true
+mochiba-webui-component-icons.workspace = true
+mochiba-webui-component-panel-resize.workspace = true
+mochiba-webui-component-session-tools.workspace = true
+mochiba-webui-provider-workbench.workspace = true
+serde_json.workspace = true
+web-sys = { workspace = true, features = ["Document", "Storage", "Window"] }
+
+[lints]
+workspace = true

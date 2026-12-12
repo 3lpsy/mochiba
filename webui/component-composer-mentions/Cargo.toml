@@ -1,0 +1,22 @@
+[package]
+name = "mochiba-webui-component-composer-mentions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-webui-model.workspace = true
+gatehouse-wire.workspace = true
+mochiba-webui-component-attachments.workspace = true
+mochiba-webui-component-icons.workspace = true
+mochiba-webui-provider-workbench.workspace = true
+gloo-timers.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["CustomEvent", "CustomEventInit", "Document", "DomRect", "Element", "Event", "HtmlElement", "HtmlTextAreaElement", "Window"] }
+
+[lints]
+workspace = true

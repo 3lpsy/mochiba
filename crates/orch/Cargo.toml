@@ -1,0 +1,51 @@
+[package]
+name = "mochiba-orch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+orch-acp.workspace = true
+orch-antigravity.workspace = true
+gatehouse-identity.workspace = true
+libc.workspace = true
+zeroize.workspace = true
+orch-control.workspace = true
+orch-secrets.workspace = true
+gatehouse-cli.workspace = true
+gatehouse-wire.workspace = true
+orch-config.workspace = true
+orch-codex.workspace = true
+orch-claude.workspace = true
+orch-core.workspace = true
+orch-podman.workspace = true
+orch-docker.workspace = true
+orch-kubernetes.workspace = true
+orch-driver.workspace = true
+orch-network.workspace = true
+orch-opencode.workspace = true
+orch-runtime.workspace = true
+orch-bwrap.workspace = true
+orch-firecracker.workspace = true
+orch-firemage.workspace = true
+orch-libvirt.workspace = true
+orch-runtime-local.workspace = true
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+async-trait.workspace = true
+nix = { workspace = true, features = ["user"] }
+orch-filesystem.workspace = true
+orch-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

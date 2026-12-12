@@ -1,0 +1,21 @@
+[package]
+name = "mochiba-webui-component-attachments"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-webui-model.workspace = true
+gatehouse-wire.workspace = true
+js-sys.workspace = true
+mochiba-webui-component-media.workspace = true
+mochiba-webui-provider-workbench.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["Blob", "BlobPropertyBag", "DataTransfer", "DataTransferItem", "DataTransferItemList", "Document", "Element", "Event", "File", "FileList", "HtmlInputElement", "Url", "Window"] }
+
+[lints]
+workspace = true

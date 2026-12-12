@@ -1,0 +1,160 @@
+/* Resizers sit on panel seams; pointer capture keeps drags out of editors and terminals. */
+.workbench.left-open {
+    grid-template-columns: var(--sessions-width, 234px) minmax(0, 1fr);
+}
+
+.workbench .session-sidebar {
+    position: relative;
+    overflow: visible;
+}
+
+.workbench .work-area.right-open {
+    grid-template-columns: minmax(0, 1fr) var(--workspace-panel-width, 360px);
+}
+
+.workbench .detail-sidebar {
+    position: relative;
+    overflow: visible;
+}
+
+.workbench .detail-sidebar > .workspace-deck {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.workbench .panel-resize-handle {
+    position: absolute;
+    z-index: 35;
+    touch-action: none;
+    outline: none;
+    user-select: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.workbench .resize-left {
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    width: 8px;
+    cursor: col-resize;
+}
+
+.workbench .resize-right {
+    top: 0;
+    left: -4px;
+    bottom: 0;
+    width: 8px;
+    cursor: col-resize;
+}
+
+.workbench .resize-terminal {
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 8px;
+    cursor: row-resize;
+}
+
+.workbench .panel-resize-handle::after {
+    content: "";
+    position: absolute;
+    opacity: 0;
+    background: var(--accent);
+    transition: opacity 120ms ease;
+}
+
+.workbench .resize-left::after,
+.workbench .resize-right::after {
+    top: 0;
+    bottom: 0;
+    left: 3px;
+    width: 2px;
+}
+
+.workbench .resize-terminal::after {
+    left: 0;
+    right: 0;
+    top: 3px;
+    height: 2px;
+}
+
+.workbench .panel-resize-handle:hover::after,
+.workbench .panel-resize-handle:focus-visible::after,
+.workbench .panel-resize-handle[data-dragging]::after {
+    opacity: 1;
+}
+
+/* Flush bottom terminal dock — zero floating outer padding */
+.workbench .terminal-dock {
+    position: relative;
+    flex: none;
+    height: var(--terminal-height, 260px);
+    max-height: 50dvh;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+}
+
+.workbench .terminal-dock .terminal-drawer {
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+}
+
+.workbench .terminal-drawer > section {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+html[data-panel-resizing] * {
+    user-select: none !important;
+}
+
+html[data-panel-resizing="horizontal"] * {
+    cursor: col-resize !important;
+}
+
+html[data-panel-resizing="vertical"] * {
+    cursor: row-resize !important;
+}
+
+html[data-panel-resizing] iframe {
+    pointer-events: none !important;
+}
+
+@media (max-width: 760px) {
+    .workbench,
+    .workbench.left-open {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .workbench .panel-resize-handle {
+        display: none;
+    }
+    .workbench .session-sidebar {
+        position: fixed;
+        left: 0;
+        top: 50px;
+        bottom: 0;
+        width: min(85vw, 300px);
+    }
+    .workbench .work-area.right-open {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .workbench .detail-sidebar {
+        position: static;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+    .workbench .terminal-dock {
+        padding: 0;
+        max-height: 44dvh;
+    }
+}

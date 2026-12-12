@@ -1,0 +1,3140 @@
+# Declarative `forge-ci uishot` manifest covering 100% of web-renderable Mochiba UI states.
+schema = 1
+mode = "http-mock"
+dist = "dist-preview"
+base_path = "/"
+fixtures_cmd = ["cargo", "run", "--locked", "--quiet", "-p", "mochiba-ui-fixtures", "--"]
+viewports = ["desktop", "mobile"]
+
+# --- Authentication ---
+
+[[shots]]
+name = "login"
+route = "/"
+scenario = "signed-out"
+wait_for = ".login-form input#username"
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "login-error"
+route = "/"
+scenario = "signed-out"
+wait_for = ".login-form input#username"
+clip = "viewport"
+allow_errors = true
+actions = [
+  { fill = { selector = "#username", value = "operator" } },
+  { fill = { selector = "#password", value = "wrong-password" } },
+  { click = ".login-form button[type='submit']" },
+  { wait_for = ".login-form p.error[role='alert']" },
+]
+
+[[shots]]
+name = "login-oidc-only"
+route = "/"
+scenario = "signed-out-oidc"
+wait_for = ".login-form a.button.primary"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "login-local-only"
+route = "/"
+scenario = "signed-out-local"
+wait_for = ".login-form input#username"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "login-no-methods"
+route = "/"
+scenario = "signed-out-none"
+wait_for = ".login-form p[role='alert']"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "login-config-error"
+route = "/"
+scenario = "signed-out-config-error"
+wait_for = ".login-form p[role='alert']"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "connection-error"
+route = "/"
+scenario = "auth-error"
+wait_for = "main.login [role='alert']"
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "reauth-overlay"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "reauth"
+wait_for = ".reauth-overlay .login-form"
+clip = "viewport"
+allow_errors = true
+
+# --- Workbench, Sidebar & Session States ---
+
+[[shots]]
+name = "workbench-new"
+route = "/"
+scenario = "default"
+wait_for = ".welcome"
+clip = "viewport"
+
+[[shots]]
+name = "workbench-empty"
+route = "/"
+scenario = "empty"
+wait_for = ".setup-notice"
+clip = "viewport"
+
+[[shots]]
+name = "workbench-setup-notices"
+route = "/"
+scenario = "setup-attention"
+wait_for = ".setup-notice[role='status']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".launch-context summary" },
+  { wait_for = ".account-picker p.error[role='alert']" },
+]
+
+[[shots]]
+name = "workbench-session"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+
+[[shots]]
+name = "workbench-session-light"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "light"
+wait_for = ".agent-message"
+clip = "viewport"
+
+[[shots]]
+name = "workbench-session-running"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "running"
+wait_for = ".agent-message"
+clip = "viewport"
+
+[[shots]]
+name = "workbench-session-approval"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "approval"
+wait_for = ".pending-requests"
+clip = "viewport"
+
+[[shots]]
+name = "workbench-session-network-prompt"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "approval"
+wait_for = ".pending-requests .network-prompt-details"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "workbench-session-ended"
+route = "/sessions/01960000-0000-7000-8000-000000000102"
+scenario = "default"
+wait_for = ".control-status"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "workbench-error"
+route = "/"
+scenario = "error"
+wait_for = ".error.banner"
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "workbench-mobile-drawer"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Toggle sessions']" },
+  { wait_for = "#sessions-panel" },
+]
+
+[[shots]]
+name = "workbench-sidebar-collapsed"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Toggle sessions']" },
+  { wait_for = ".app.workbench:not(.left-open)" },
+]
+
+[[shots]]
+name = "workbench-sidebar-archived"
+route = "/"
+scenario = "default"
+wait_for = ".welcome"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".archive-switch" },
+  { wait_for = "#sessions-panel h3.thread-group" },
+]
+
+[[shots]]
+name = "workbench-sidebar-archived-empty"
+route = "/"
+scenario = "empty"
+wait_for = ".setup-notice"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".archive-switch" },
+  { wait_for = "#sessions-panel p.empty-small" },
+]
+
+[[shots]]
+name = "workbench-sidebar-search-empty"
+route = "/"
+scenario = "default"
+wait_for = ".welcome"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#sessions-panel input[type='search']", value = "zzznomatch" } },
+  { wait_for = "#sessions-panel p.empty-small" },
+]
+
+[[shots]]
+name = "workbench-signout-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-rich"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "#sessions-panel footer button[aria-label='Sign out']" },
+  { wait_for = ".error.banner" },
+]
+
+# --- Session Lifecycle, Transcript, Checkpoints & Modals ---
+
+[[shots]]
+name = "session-options"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#thread-tools-trigger"
+clip = "viewport"
+actions = [
+  { click = "#thread-tools-trigger" },
+  { wait_for = "#thread-tools:popover-open" },
+  { click = "#thread-tools > button:first-child" },
+  { wait_for = "form.session-options" },
+]
+
+[[shots]]
+name = "session-options-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-rich"
+wait_for = "#thread-tools-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "#thread-tools-trigger" },
+  { wait_for = "#thread-tools:popover-open" },
+  { click = "#thread-tools > button:first-child" },
+  { wait_for = "form.session-options" },
+  { click = "form.session-options button[type='submit']" },
+  { wait_for = "form.session-options p.error[role='alert']" },
+]
+
+[[shots]]
+name = "session-end-confirm"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#thread-tools-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#thread-tools-trigger" },
+  { wait_for = "#thread-tools:popover-open" },
+  { click = "#thread-tools > button:first-child" },
+  { wait_for = "section.end-session-action button.danger:not([disabled])" },
+  { click = "section.end-session-action button.danger" },
+  { wait_for = "dialog.stop-confirm[open]" },
+]
+
+[[shots]]
+name = "session-ending"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-ending"
+wait_for = ".workbench-composer p.control-status"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "session-retry-cleanup"
+route = "/sessions/01960000-0000-7000-8000-000000000102"
+scenario = "session-ending"
+wait_for = ".workbench-composer p.control-status"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "session-stop-confirm"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "running"
+wait_for = "button.stop-control:not([disabled])"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button.stop-control" },
+  { wait_for = "dialog.stop-confirm[open]" },
+]
+
+[[shots]]
+name = "session-switch-transition"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-switching"
+wait_for = ".agent-transition"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "transcript-starting"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-starting"
+wait_for = ".transcript p.empty-small"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "transcript-failed-startup"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-failed"
+wait_for = ".transcript p.error[role='alert']"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "transcript-rich"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-rich"
+wait_for = "article.proposed-plan"
+clip = "viewport"
+actions = [
+  { click = ".conversation-history > details > summary" },
+  { wait_for = ".conversation-history details[open]" },
+]
+
+[[shots]]
+name = "transcript-virtualized"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-virtualized"
+wait_for = "details.tool-group"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { wait_for = ".transcript-load-earlier" },
+  { click = "details.tool-group > summary" },
+  { wait_for = "details.tool-group[open] details.tool" },
+]
+
+[[shots]]
+name = "transcript-tool-expanded"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "details.tool summary" },
+  { click = "details.turn-summary > summary" },
+  { wait_for = "details.turn-summary[open]" },
+]
+
+[[shots]]
+name = "transcript-reasoning-expanded"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "running"
+wait_for = "details.reasoning summary"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "details.reasoning summary" },
+  { wait_for = "details.reasoning[open] pre" },
+]
+
+[[shots]]
+name = "transcript-restored-history"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "approval"
+wait_for = ".pending-requests"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "details.checkpoint-history summary" },
+  { click = "details.request-history summary" },
+  { click = ".pending-requests .approval details summary" },
+  { wait_for = "details.checkpoint-history[open] article" },
+]
+
+[[shots]]
+name = "transcript-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "error"
+wait_for = ".transcript p.error[role='alert']"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "approval-queued"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "approval"
+wait_for = ".pending-requests"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".pending-requests .approval .toolbar button:first-child" },
+  { wait_for = ".pending-requests p[role='status']" },
+]
+
+[[shots]]
+name = "approval-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "approval-error"
+wait_for = ".pending-requests"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = ".pending-requests .approval .toolbar button:first-child" },
+  { wait_for = ".pending-requests p.error[role='alert']" },
+]
+
+[[shots]]
+name = "turn-restore-form"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-rich"
+wait_for = "details.turn-actions summary"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "details.turn-actions summary" },
+  { wait_for = "details.turn-actions[open] .toolbar button:nth-child(2)" },
+  { click = ".turn-actions .toolbar button:nth-child(2)" },
+  { wait_for = ".turn-actions form.checkpoint-form select" },
+]
+
+[[shots]]
+name = "turn-fork-form"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".user-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { wait_for = "details.turn-summary > summary" },
+  { sleep_ms = 100 },
+  { click = "details.turn-summary > summary" },
+  { wait_for = "details.turn-summary[open] details.turn-actions summary" },
+  { click = "details.turn-actions summary" },
+  { wait_for = "details.turn-actions[open] .toolbar button:nth-child(3)" },
+  { click = ".turn-actions .toolbar button:nth-child(3)" },
+  { wait_for = ".turn-actions form.checkpoint-form select" },
+]
+
+[[shots]]
+name = "turn-revert-form"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".user-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { wait_for = "details.turn-summary > summary" },
+  { sleep_ms = 100 },
+  { click = "details.turn-summary > summary" },
+  { wait_for = "details.turn-summary[open] details.turn-actions summary" },
+  { click = "details.turn-actions summary" },
+  { wait_for = "details.turn-actions[open] .toolbar button:nth-child(1)" },
+  { click = ".turn-actions .toolbar button:nth-child(1)" },
+  { wait_for = ".turn-actions form.checkpoint-form select" },
+]
+
+[[shots]]
+name = "turn-delegate-form"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".user-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { wait_for = "details.turn-summary > summary" },
+  { sleep_ms = 100 },
+  { click = "details.turn-summary > summary" },
+  { wait_for = "details.turn-summary[open] details.turn-actions summary" },
+  { click = "details.turn-actions summary" },
+  { wait_for = "details.turn-actions[open] .toolbar button:nth-child(4)" },
+  { click = ".turn-actions .toolbar button:nth-child(4)" },
+  { wait_for = ".turn-actions form.checkpoint-form textarea" },
+]
+
+# --- Workbench Panels & Interactive Overlays ---
+
+[[shots]]
+name = "panel-changes"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+]
+
+[[shots]]
+name = "panel-changes-split"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = "[aria-label='Split']" },
+  { wait_for = ".review-patch.split" },
+]
+
+[[shots]]
+name = "panel-changes-picker"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".files-trigger" },
+  { wait_for = ".review-picker:not([hidden]) .change-row" },
+]
+
+[[shots]]
+name = "panel-changes-staged"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".files-trigger" },
+  { wait_for = ".review-picker:not([hidden]) .change-row" },
+  { click = ".review-picker .changed-files:first-of-type .change-row" },
+  { wait_for = ".review-patch .diff-added" },
+  { sleep_ms = 100 },
+]
+
+[[shots]]
+name = "panel-changes-empty"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-readonly"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".changes > p" },
+]
+
+[[shots]]
+name = "panel-changes-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-error"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".changes p.error[role='alert']" },
+]
+
+[[shots]]
+name = "panel-changes-untracked"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".files-trigger" },
+  { wait_for = ".review-picker:not([hidden]) .change-row" },
+  { click = ".review-picker .changed-files:nth-of-type(2) li:nth-child(2) .change-row" },
+  { wait_for = ".file-change > p" },
+]
+
+[[shots]]
+name = "panel-changes-line-note"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added .line-anchor" },
+  { click = ".review-patch .diff-added .line-anchor" },
+  { wait_for = "section.diff-note textarea" },
+  { click = "details.patch-origin summary" },
+]
+
+[[shots]]
+name = "panel-changes-truncated"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-edge"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".files-trigger" },
+  { wait_for = ".review-picker p[role='status']" },
+]
+
+[[shots]]
+name = "panel-changes-commit"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = "[aria-label='Review actions']" },
+  { wait_for = ".review-tools:not([hidden])" },
+  { click = "section.git-commit > button" },
+  { wait_for = "section.git-commit textarea" },
+]
+
+[[shots]]
+name = "panel-changes-history"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = "[aria-label='Review actions']" },
+  { wait_for = ".review-tools:not([hidden])" },
+  { click = "section.git-history > button" },
+  { wait_for = "select[aria-label='Choose commit']" },
+]
+
+[[shots]]
+name = "panel-changes-forge"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = "[aria-label='Review actions']" },
+  { wait_for = ".review-tools:not([hidden])" },
+  { click = "section.git-forge > button" },
+  { wait_for = "section.git-forge details summary" },
+  { click = "section.git-forge details summary" },
+  { wait_for = "section.git-forge details[open]" },
+]
+
+[[shots]]
+name = "panel-changes-pr-review"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = "[aria-label='Review actions']" },
+  { wait_for = ".review-tools:not([hidden])" },
+  { click = "section.git-forge > button" },
+  { wait_for = "section.git-forge .change-row" },
+  { click = "section.git-forge .change-row" },
+  { wait_for = "section[aria-label='Pull request review'] .change-row" },
+  { click = "section[aria-label='Pull request review'] .change-row" },
+  { wait_for = "section[aria-label='Pull request review'] .review-patch" },
+]
+
+[[shots]]
+name = "panel-workspace-header-menu"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = "details.workspace-identity-menu summary" },
+  { click = "details.workspace-identity-menu summary" },
+  { wait_for = "details.workspace-identity-menu[open] .workspace-identity-actions" },
+]
+
+[[shots]]
+name = "panel-workspace-keep-scratch"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-ending"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = "details.workspace-identity-menu summary" },
+  { click = "details.workspace-identity-menu summary" },
+  { wait_for = ".workspace-identity-actions button" },
+  { click = ".workspace-identity-actions button" },
+  { wait_for = "form.workspace-keep" },
+]
+
+[[shots]]
+name = "panel-workspace-ended"
+route = "/sessions/01960000-0000-7000-8000-000000000102"
+scenario = "default"
+wait_for = ".control-status"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = "#workspace-panel .setup-notice" },
+]
+
+[[shots]]
+name = "panel-workspace-header-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-switching"
+wait_for = ".agent-transition"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".workspace-identity-error" },
+]
+
+[[shots]]
+name = "panel-files"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".new-file" },
+  { wait_for = ".file-list li" },
+]
+
+[[shots]]
+name = "panel-files-subdir"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".file-list li" },
+  { click = ".file-list li:nth-child(1) button" },
+  { wait_for = ".files .toolbar button:first-child:not([disabled])" },
+  { sleep_ms = 100 },
+]
+
+[[shots]]
+name = "panel-files-empty-dir"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".file-list li" },
+  { click = ".file-list li:nth-child(3) button" },
+  { wait_for = ".files .toolbar button:first-child:not([disabled])" },
+  { sleep_ms = 100 },
+]
+
+[[shots]]
+name = "panel-files-new-file"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".new-file > button" },
+  { click = ".new-file > button" },
+  { wait_for = ".new-file input[aria-label='New filename']" },
+  { fill = { selector = ".new-file input[aria-label='New filename']", value = "a/b" } },
+  { click = ".new-file button.primary" },
+  { wait_for = ".new-file p.error[role='alert']" },
+]
+
+[[shots]]
+name = "panel-files-readonly"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-readonly"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".file-list li" },
+  { sleep_ms = 100 },
+]
+
+[[shots]]
+name = "panel-files-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-error"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".files .error[role='alert']" },
+]
+
+[[shots]]
+name = "panel-file-editor"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".file-actions button:nth-of-type(1)" },
+  { wait_for = ".workspace-editor .code-view .code-line" },
+]
+
+[[shots]]
+name = "panel-file-editor-edit"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".file-actions button:nth-of-type(1)" },
+  { wait_for = ".workspace-editor .code-view .code-line" },
+  { click = ".workspace-editor .media-mode-tabs button:last-child" },
+  { wait_for = ".workspace-editor textarea.code-editor-textarea" },
+]
+
+[[shots]]
+name = "panel-file-editor-dirty-discard"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".file-actions button:nth-of-type(1)" },
+  { wait_for = ".workspace-editor .code-view .code-line" },
+  { click = ".workspace-editor .media-mode-tabs button:last-child" },
+  { wait_for = ".workspace-editor textarea.code-editor-textarea" },
+  { fill = { selector = ".workspace-editor textarea.code-editor-textarea", value = "// edited draft\n" } },
+  { click = ".editor-actions button:last-child" },
+  { wait_for = ".discard-confirm[role='alert']" },
+]
+
+[[shots]]
+name = "panel-file-editor-reload-confirm"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".file-actions button:nth-of-type(1)" },
+  { wait_for = ".workspace-editor .code-view .code-line" },
+  { click = ".workspace-editor .media-mode-tabs button:last-child" },
+  { wait_for = ".workspace-editor textarea.code-editor-textarea" },
+  { fill = { selector = ".workspace-editor textarea.code-editor-textarea", value = "// edited draft\n" } },
+  { click = ".editor-actions button:nth-last-child(3)" },
+  { wait_for = ".discard-confirm" },
+]
+
+[[shots]]
+name = "panel-file-editor-conflict"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-edge"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".file-actions button:nth-of-type(1)" },
+  { wait_for = ".workspace-editor .code-view .code-line" },
+  { click = ".workspace-editor .media-mode-tabs button:last-child" },
+  { wait_for = ".workspace-editor textarea.code-editor-textarea" },
+  { fill = { selector = ".workspace-editor textarea.code-editor-textarea", value = "// conflicting edit\n" } },
+  { click = ".editor-actions button.primary" },
+  { wait_for = ".editor-conflict-banner[role='alert']" },
+]
+
+[[shots]]
+name = "panel-file-editor-line-note"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(2)" },
+  { wait_for = ".review-patch .diff-added" },
+  { click = ".file-actions button:nth-of-type(1)" },
+  { wait_for = ".workspace-editor .code-view .line-comment-btn" },
+  { click = ".workspace-editor .code-view .line-comment-btn" },
+  { wait_for = ".editor-line-note textarea" },
+]
+
+[[shots]]
+name = "panel-file-editor-readonly"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-readonly"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".file-list li" },
+  { click = ".file-list li:nth-child(4) button" },
+  { wait_for = ".workspace-editor p.muted" },
+]
+
+[[shots]]
+name = "panel-file-editor-partial"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-edge"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".file-list li" },
+  { click = ".file-list li:nth-child(4) button" },
+  { wait_for = ".workspace-editor p.muted" },
+]
+
+[[shots]]
+name = "panel-file-editor-binary"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-edge"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { wait_for = ".file-list li" },
+  { click = ".file-list li:nth-child(5) button" },
+  { wait_for = ".workspace-editor .code-view" },
+]
+
+[[shots]]
+name = "panel-ide-chrome"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(5)" },
+  { wait_for = ".browser-ide iframe" },
+]
+
+[[shots]]
+name = "panel-ide-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-rich"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(5)" },
+  { wait_for = ".browser-ide [role='alert']" },
+]
+
+[[shots]]
+name = "panel-network-egress"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(4)" },
+  { wait_for = "section.egress-monitor-workbench" },
+]
+
+[[shots]]
+name = "panel-usage"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(3)" },
+  { wait_for = "[aria-label='Usage']" },
+]
+
+[[shots]]
+name = "panel-usage-expanded"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(3)" },
+  { wait_for = ".usage-token-details > summary" },
+  { click = ".usage-token-details > summary" },
+  { click = ".usage-estimates > summary" },
+  { click = ".usage-counter-reports > summary" },
+  { click = ".usage-observed-at > summary" },
+  { wait_for = ".usage-observed-at[open]" },
+]
+
+[[shots]]
+name = "panel-usage-edge"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "usage-edge"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(3)" },
+  { wait_for = ".account-usage progress" },
+  { click = ".usage-counting > summary" },
+  { click = ".usage-counter-reports > summary" },
+  { wait_for = ".usage-counter-reports[open]" },
+]
+
+[[shots]]
+name = "panel-usage-empty"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "usage-empty"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(3)" },
+  { wait_for = ".usage-notice" },
+]
+
+[[shots]]
+name = "panel-usage-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "error"
+wait_for = ".transcript p.error[role='alert']"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(3)" },
+  { wait_for = ".usage-panel p.error[role='alert']" },
+]
+
+[[shots]]
+name = "panel-terminal"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Terminal']" },
+  { wait_for = ".terminal-workspace" },
+  { sleep_ms = 150 },
+]
+
+[[shots]]
+name = "panel-terminal-split-tabs"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Terminal']" },
+  { wait_for = ".terminal-workspace" },
+  { click = "[aria-label='Split terminal into columns']" },
+  { click = "[aria-label='New terminal']" },
+  { wait_for = ".terminal-tab-rail [role='tab']:nth-child(2)[aria-selected='true']" },
+  { sleep_ms = 100 },
+]
+
+[[shots]]
+name = "panel-terminal-states"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "usage-edge"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Terminal']" },
+  { wait_for = ".terminal-history-gap" },
+]
+
+[[shots]]
+name = "panel-terminal-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-edge"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "[aria-label='Terminal']" },
+  { wait_for = ".terminal-toolbar button:last-child" },
+]
+
+[[shots]]
+name = "panel-terminal-unsupported"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "terminal-unsupported"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Terminal']" },
+  { wait_for = ".terminal-unavailable" },
+]
+
+[[shots]]
+name = "workbench-isolation-guidance"
+route = "/"
+scenario = "terminal-unsupported"
+wait_for = ".welcome"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".launch-context summary" },
+  { wait_for = ".context-settings .setup-notice[role='status']" },
+]
+
+# --- Composer Overlays, Mentions, Controls, Voice & Command Palette ---
+
+[[shots]]
+name = "overlay-command-palette"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Command palette']" },
+  { wait_for = "#command-palette[open]" },
+]
+
+[[shots]]
+name = "overlay-command-palette-search"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Command palette']" },
+  { wait_for = "#command-palette[open]" },
+  { fill = { selector = "#command-query", value = "transport" } },
+  { sleep_ms = 300 },
+  { wait_for = "#command-palette .palette-keybindings-link" },
+]
+
+[[shots]]
+name = "transcript-turn-changes-card"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".turn-changes-card .turn-change-chip"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "panel-changes-turn-scope"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".turn-changes-card .turn-changes-open"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".turn-changes-card .turn-changes-open" },
+  { wait_for = ".turn-scope .turn-scope-files .turn-scope-file" },
+]
+
+[[shots]]
+name = "overlay-command-palette-empty"
+route = "/"
+scenario = "empty"
+wait_for = ".setup-notice"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Command palette']" },
+  { wait_for = "#command-palette[open]" },
+  { fill = { selector = "#command-query", value = "zzznomatch" } },
+  { sleep_ms = 300 },
+  { wait_for = "#command-palette p[role='status']" },
+]
+
+[[shots]]
+name = "overlay-command-palette-error"
+route = "/"
+scenario = "error"
+wait_for = ".error.banner"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "[aria-label='Command palette']" },
+  { wait_for = "#command-palette[open]" },
+  { fill = { selector = "#command-query", value = "test" } },
+  { sleep_ms = 300 },
+  { wait_for = "#command-palette p[role='alert']" },
+]
+
+[[shots]]
+name = "overlay-model-picker"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".model-trigger"
+clip = "viewport"
+actions = [
+  { click = ".model-trigger" },
+  { wait_for = ".styled-model-menu:not([hidden])" },
+]
+
+[[shots]]
+name = "overlay-model-new"
+route = "/"
+scenario = "default"
+wait_for = ".model-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".model-trigger" },
+  { wait_for = "#model-menu-new:not([hidden])" },
+]
+
+[[shots]]
+name = "overlay-model-custom-apply"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".model-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".model-trigger" },
+  { wait_for = ".styled-model-menu:not([hidden])" },
+  { click = "button[data-model='__custom__']" },
+  { wait_for = "input[aria-label='Custom model']" },
+]
+
+[[shots]]
+name = "overlay-composer-controls"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "running"
+wait_for = ".composer-controls-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".composer-controls-trigger" },
+  { wait_for = "#composer-controls:popover-open" },
+]
+
+[[shots]]
+name = "overlay-composer-controls-idle"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".composer-controls-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".composer-controls-trigger" },
+  { wait_for = "#composer-controls:popover-open" },
+]
+
+[[shots]]
+name = "overlay-composer-controls-plan"
+route = "/"
+scenario = "default"
+wait_for = ".composer-controls-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".composer-controls-trigger" },
+  { wait_for = "#composer-controls:popover-open" },
+  { click = ".plan-toggle" },
+  { wait_for = ".plan-toggle[aria-pressed='true']" },
+  { click = "[aria-label='About session options']" },
+  { wait_for = "#composer-control-help:popover-open" },
+]
+
+[[shots]]
+name = "modal-agent-switch"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".composer-controls-trigger"
+clip = "viewport"
+actions = [
+  { click = ".composer-controls-trigger" },
+  { wait_for = "#composer-controls:popover-open" },
+  { click = "button[aria-label='Switch agent']" },
+  { wait_for = ".agent-switch-dialog .switch-configuration" },
+  { click = ".agent-switch-dialog details summary" },
+]
+
+[[shots]]
+name = "modal-agent-switch-preview"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".composer-controls-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".composer-controls-trigger" },
+  { wait_for = "#composer-controls:popover-open" },
+  { click = "button[aria-label='Switch agent']" },
+  { wait_for = "select[aria-label='Switch to agent']" },
+  { fill = { selector = "select[aria-label='Switch to agent']", value = "claude" } },
+  { wait_for = ".switch-actions button.primary:not([disabled])" },
+  { click = ".switch-actions button.primary" },
+  { wait_for = ".agent-switch-dialog .switch-target" },
+  { click = ".agent-switch-dialog details summary" },
+]
+
+[[shots]]
+name = "overlay-followups"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "usage-empty"
+wait_for = ".composer-controls-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".composer-controls-trigger" },
+  { wait_for = "#composer-controls:popover-open" },
+  { click = ".followups > button.link-button" },
+  { wait_for = ".followup-panel ul li" },
+]
+
+[[shots]]
+name = "overlay-followups-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "running"
+wait_for = ".composer-controls-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "Run tests after build" } },
+  { click = ".composer-controls-trigger" },
+  { wait_for = "#composer-controls:popover-open" },
+  { click = ".followups > button.link-button" },
+  { wait_for = ".followup-time input[type='datetime-local']" },
+  { fill = { selector = ".followup-time input[type='datetime-local']", value = "2020-01-01T00:00" } },
+  { click = ".followup-actions button:first-child" },
+  { wait_for = ".followup-panel p[role='alert']" },
+]
+
+[[shots]]
+name = "overlay-mentions-at"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#composer-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "@" } },
+  { wait_for = "#composer-mentions button[role='option']" },
+]
+
+[[shots]]
+name = "overlay-mentions-skill"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#composer-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "$" } },
+  { wait_for = "#composer-mentions button[role='option']" },
+]
+
+[[shots]]
+name = "overlay-mentions-slash"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#composer-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "/" } },
+  { wait_for = "#composer-mentions button[role='option']" },
+]
+
+[[shots]]
+name = "overlay-mentions-pr"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#composer-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "#" } },
+  { wait_for = "#composer-mentions button[role='option']" },
+]
+
+[[shots]]
+name = "overlay-mentions-empty"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#composer-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "@zzznomatch" } },
+  { wait_for = "#composer-mentions p[role='status']" },
+]
+
+[[shots]]
+name = "overlay-mentions-error"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "files-error"
+wait_for = "#composer-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "@" } },
+  { wait_for = "#composer-mentions p[role='status']" },
+]
+
+[[shots]]
+name = "composer-error-alert"
+route = "/"
+scenario = "default"
+wait_for = "#composer-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#composer-message", value = "/goal Ship it" } },
+  { click = "button.primary.send" },
+  { wait_for = ".workbench-composer p.error[role='alert']" },
+]
+
+[[shots]]
+name = "modal-voice-unavailable"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "button.voice-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button.voice-trigger" },
+  { wait_for = "#composer-voice-dialog[open]" },
+]
+
+[[shots]]
+name = "modal-voice-server"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "setup-attention"
+wait_for = "button.voice-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button.voice-trigger" },
+  { wait_for = "#composer-voice-dialog[open] button.primary" },
+]
+
+[[shots]]
+name = "modal-voice-error"
+route = "/"
+scenario = "error"
+wait_for = "button.voice-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "button.voice-trigger" },
+  { wait_for = "#composer-voice-dialog[open]" },
+]
+
+[[shots]]
+name = "voice-conversation-bar"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "setup-attention"
+wait_for = "button.voice-conversation-trigger:not([disabled])"
+viewports = ["desktop", "mobile"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "button.voice-conversation-trigger" },
+  { wait_for = "#voice-conversation-bar" },
+]
+
+[[shots]]
+name = "voice-conversation-settings"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "setup-attention"
+wait_for = "button.voice-conversation-trigger:not([disabled])"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = "button.voice-conversation-trigger" },
+  { wait_for = "#voice-conversation-bar .voice-settings-trigger" },
+  { click = "#voice-conversation-bar .voice-settings-trigger" },
+  { wait_for = "#voice-conversation-settings:popover-open" },
+]
+
+[[shots]]
+name = "overlay-thread-tools"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#thread-tools-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#thread-tools-trigger" },
+  { wait_for = "#thread-tools:popover-open" },
+  { click = ".thread-goal button" },
+  { wait_for = ".goal-details" },
+]
+
+[[shots]]
+name = "overlay-goal-new"
+route = "/sessions/01960000-0000-7000-8000-000000000102"
+scenario = "default"
+wait_for = "#thread-tools-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#thread-tools-trigger" },
+  { wait_for = "#thread-tools:popover-open" },
+  { click = ".thread-goal button" },
+  { wait_for = ".thread-goal form.checkpoint-form" },
+]
+
+[[shots]]
+name = "overlay-goal-paused"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-rich"
+wait_for = "#thread-tools-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#thread-tools-trigger" },
+  { wait_for = "#thread-tools:popover-open" },
+  { click = ".thread-goal button" },
+  { wait_for = ".goal-details" },
+]
+
+[[shots]]
+name = "overlay-delegated-compare"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = "#thread-tools-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#thread-tools-trigger" },
+  { wait_for = "#thread-tools:popover-open" },
+  { click = "#thread-tools .thread-goal:nth-of-type(2) button" },
+  { wait_for = ".delegated-history section button" },
+  { click = ".delegated-history section button" },
+  { wait_for = ".answer-comparison pre.prose" },
+]
+
+[[shots]]
+name = "overlay-workspace-picker"
+route = "/"
+scenario = "default"
+wait_for = "#workspace-picker-trigger:not([disabled])"
+clip = "viewport"
+actions = [
+  { click = "#workspace-picker-trigger" },
+  { wait_for = "#workspace-picker-popup" },
+]
+
+[[shots]]
+name = "overlay-workspace-picker-search-empty"
+route = "/"
+scenario = "default"
+wait_for = "#workspace-picker-trigger:not([disabled])"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#workspace-picker-trigger" },
+  { wait_for = "#workspace-picker-popup" },
+  { fill = { selector = "#workspace-picker-popup input[type='search']", value = "zzznomatch" } },
+  { wait_for = ".workspace-popup-options p" },
+]
+
+[[shots]]
+name = "overlay-workspace-selected"
+route = "/"
+scenario = "default"
+wait_for = "#workspace-picker-trigger:not([disabled])"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#workspace-picker-trigger" },
+  { wait_for = "#workspace-picker-popup" },
+  { click = "button[data-workspace-id='ws-demo-api']" },
+  { wait_for = "details.thread-worktree" },
+]
+
+[[shots]]
+name = "overlay-launch-context"
+route = "/"
+scenario = "default"
+wait_for = ".launch-context summary"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".launch-context summary" },
+  { wait_for = ".context-settings" },
+]
+
+[[shots]]
+name = "overlay-launch-credentials"
+route = "/"
+scenario = "credentials-only"
+wait_for = ".launch-context summary"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".launch-context summary" },
+  { wait_for = "details.credential-picker summary" },
+  { click = "details.credential-picker summary" },
+  { wait_for = "details.credential-picker[open]" },
+]
+
+# --- Settings & Management Routes ---
+
+[[shots]]
+name = "settings-mobile-menu"
+route = "/settings/profiles"
+scenario = "default"
+wait_for = "#settings-menu-toggle"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = "#settings-menu-toggle" },
+  { wait_for = "#settings-navigation.is-open" },
+]
+
+[[shots]]
+name = "settings-member-denied-machines"
+route = "/settings/machines"
+scenario = "member"
+wait_for = "p.settings-notice[role='status']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-member-denied-users"
+route = "/settings/users"
+scenario = "member"
+wait_for = "p.settings-notice[role='status']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-me-info"
+route = "/settings/me/info"
+scenario = "default"
+wait_for = ".account-info"
+
+[[shots]]
+name = "settings-me-info-member"
+route = "/settings/me/info"
+scenario = "member"
+wait_for = ".account-info"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-me-info-empty"
+route = "/settings/me/info"
+scenario = "empty"
+wait_for = ".notification-settings > p"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-me-info-http-notify"
+route = "/settings/me/info"
+scenario = "setup-attention"
+wait_for = ".notification-settings textarea"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-me-info-error"
+route = "/settings/me/info"
+scenario = "error"
+wait_for = "#me-panel [role='alert']"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "settings-me-security"
+route = "/settings/me/security"
+scenario = "default"
+wait_for = "#me-panel"
+
+[[shots]]
+name = "settings-me-security-oidc-only"
+route = "/settings/me/security"
+scenario = "member"
+wait_for = "#me-panel h3"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-me-security-empty"
+route = "/settings/me/security"
+scenario = "empty"
+wait_for = "#me-panel"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-me-security-token-created"
+route = "/settings/me/security"
+scenario = "default"
+wait_for = "#me-panel"
+viewports = ["desktop"]
+actions = [
+  { click = "#me-panel form:nth-of-type(2) button[type='submit']" },
+  { wait_for = "section[aria-label='New API token']" },
+]
+
+[[shots]]
+name = "settings-me-security-password-error"
+route = "/settings/me/security"
+scenario = "default"
+wait_for = "#me-panel form input[type='password']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "#me-panel form:nth-of-type(1) input[autocomplete='current-password']", value = "current-secret-123" } },
+  { fill = { selector = "#me-panel form:nth-of-type(1) label:nth-of-type(2) input", value = "new-secret-12345" } },
+  { fill = { selector = "#me-panel form:nth-of-type(1) label:nth-of-type(3) input", value = "mismatch-secret-99" } },
+  { click = "#me-panel form:nth-of-type(1) button[type='submit']" },
+  { wait_for = "#me-panel p.settings-notice[role='status']" },
+]
+
+[[shots]]
+name = "settings-me-security-password-changed"
+route = "/settings/me/security"
+scenario = "default"
+wait_for = "#me-panel form input[type='password']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "#me-panel form:nth-of-type(1) input[autocomplete='current-password']", value = "current-secret-123" } },
+  { fill = { selector = "#me-panel form:nth-of-type(1) label:nth-of-type(2) input", value = "new-secret-12345" } },
+  { fill = { selector = "#me-panel form:nth-of-type(1) label:nth-of-type(3) input", value = "new-secret-12345" } },
+  { click = "#me-panel form:nth-of-type(1) button[type='submit']" },
+  { wait_for = "#me-panel a[href='/']" },
+]
+
+[[shots]]
+name = "settings-appearance"
+route = "/settings/appearance"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-appearance-light"
+route = "/settings/appearance"
+scenario = "light"
+wait_for = "section.appearance-settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-appearance-imported"
+route = "/settings/appearance"
+scenario = "imported-theme"
+wait_for = ".theme-actions button"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-keybindings"
+route = "/settings/keybindings"
+scenario = "default"
+wait_for = ".keybindings-settings .keybinding-row"
+viewports = ["desktop", "mobile"]
+
+[[shots]]
+name = "settings-profiles"
+route = "/settings/profiles"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-profiles-empty"
+route = "/settings/profiles"
+scenario = "empty"
+wait_for = "section.settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-profiles-error"
+route = "/settings/profiles"
+scenario = "error"
+wait_for = "p.settings-notice"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "settings-profile-detail"
+route = "/settings/profiles/01960000-0000-7000-8000-000000000011"
+scenario = "default"
+wait_for = "section.settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-profile-duplicate-modal"
+route = "/settings/profiles/01960000-0000-7000-8000-000000000011"
+scenario = "default"
+wait_for = ".record-heading .settings-actions button"
+viewports = ["desktop"]
+actions = [
+  { click = ".record-heading .settings-actions button:first-child" },
+  { wait_for = ".profile-duplicate-dialog[role='dialog']" },
+]
+
+[[shots]]
+name = "settings-profile-unavailable"
+route = "/settings/profiles/01960000-0000-7000-8000-000000000099"
+scenario = "default"
+wait_for = "p.settings-notice"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-profile-edit"
+route = "/settings/profiles/01960000-0000-7000-8000-000000000011/edit"
+scenario = "default"
+wait_for = "form.profile-form"
+
+[[shots]]
+name = "settings-profile-new"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "section.settings form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-profile-member-denied"
+route = "/settings/profiles/new"
+scenario = "member"
+wait_for = "p.settings-notice"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-profile-tabs-approvals"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "#profile-tab-approvals"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-approvals" },
+  { wait_for = "#profile-panel-approvals:not([hidden])" },
+]
+
+[[shots]]
+name = "settings-profile-tabs-permissions"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "#profile-tab-permissions"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-permissions" },
+  { wait_for = "#profile-panel-permissions:not([hidden])" },
+]
+
+[[shots]]
+name = "settings-profile-tabs-execution"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "#profile-tab-execution"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-execution" },
+  { wait_for = "#profile-panel-execution:not([hidden])" },
+  { click = "input[name='execution-target'][value='docker']" },
+]
+
+[[shots]]
+name = "settings-profile-tabs-network"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "#profile-tab-network"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-network" },
+  { wait_for = "#profile-panel-network:not([hidden])" },
+  { click = "#profile-panel-network > fieldset:nth-of-type(2) input[name='network-access']" },
+  { wait_for = "select[aria-label='Profile network policy']" },
+]
+
+[[shots]]
+name = "settings-profile-tabs-skills"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "#profile-tab-skills"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-skills" },
+  { wait_for = "#profile-panel-skills:not([hidden])" },
+]
+
+[[shots]]
+name = "settings-profile-tabs-secrets"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "#profile-tab-secrets"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-secrets" },
+  { wait_for = "#profile-panel-secrets:not([hidden])" },
+]
+
+[[shots]]
+name = "settings-profile-discard-confirm"
+route = "/settings/profiles/new"
+scenario = "default"
+wait_for = "input[aria-label='Profile name']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "input[aria-label='Profile name']", value = "Unsaved profile" } },
+  { click = "form.profile-form .settings-actions button[type='button']" },
+  { wait_for = ".discard-confirm[role='alert']" },
+]
+
+[[shots]]
+name = "settings-accounts"
+route = "/settings/accounts"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-accounts-empty"
+route = "/settings/accounts"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-account-detail"
+route = "/settings/accounts/acct-claude-primary"
+scenario = "default"
+wait_for = ".record-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-account-new"
+route = "/settings/accounts/new"
+scenario = "default"
+wait_for = "input[aria-label='Account name']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-account-edit"
+route = "/settings/accounts/acct-claude-primary/edit"
+scenario = "default"
+wait_for = "input[aria-label='Account name']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-providers"
+route = "/settings/providers"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-providers-empty"
+route = "/settings/providers"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-provider-detail"
+route = "/settings/providers/anthropic"
+scenario = "default"
+wait_for = ".record-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-provider-new"
+route = "/settings/providers/new"
+scenario = "default"
+wait_for = "input[aria-label='Provider name']"
+viewports = ["desktop"]
+actions = [
+  { click = "fieldset.choice-list label:nth-of-type(2) input[name='provider-endpoints']" },
+  { wait_for = "input[aria-label='Anthropic Messages base URL']" },
+]
+
+[[shots]]
+name = "settings-provider-edit-locked"
+route = "/settings/providers/anthropic/edit"
+scenario = "default"
+wait_for = "p[role='status']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-provider-member-denied"
+route = "/settings/providers/new"
+scenario = "member"
+wait_for = "p[role='alert']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-credentials"
+route = "/settings/credentials"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-credentials-empty"
+route = "/settings/credentials"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-credential-detail"
+route = "/settings/credentials/cred-claude-key"
+scenario = "default"
+wait_for = ".credential-actions"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-credential-new"
+route = "/settings/credentials/new"
+scenario = "default"
+wait_for = "select[aria-label='AI credential provider'] option[value='anthropic']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "select[aria-label='AI credential provider']", value = "anthropic" } },
+  { click = "form.ai-credential-form > fieldset > label.check input[type='checkbox']" },
+  { wait_for = "select[aria-label='Secret source']" },
+]
+
+[[shots]]
+name = "settings-credential-new-subscription"
+route = "/settings/credentials/new"
+scenario = "default"
+wait_for = "select[aria-label='AI credential provider'] option[value='claude-sub']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "select[aria-label='AI credential provider']", value = "claude-sub" } },
+  { wait_for = "form.ai-credential-form input[type='file']" },
+]
+
+[[shots]]
+name = "settings-credential-edit"
+route = "/settings/credentials/cred-claude-key/edit"
+scenario = "default"
+wait_for = "section.settings form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-credential-grants"
+route = "/settings/credentials/cred-claude-key/grants"
+scenario = "default"
+wait_for = "select[aria-label='Grant recipient']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-credential-grants-denied"
+route = "/settings/credentials/cred-claude-key/grants"
+scenario = "member"
+wait_for = "p[role='alert']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-workspaces"
+route = "/settings/workspaces"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-workspaces-empty"
+route = "/settings/workspaces"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-workspaces-search-empty"
+route = "/settings/workspaces"
+scenario = "default"
+wait_for = ".workspace-search input[type='search']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = ".workspace-search input[type='search']", value = "zzznomatch" } },
+  { wait_for = "section.settings p[role='status']" },
+]
+
+[[shots]]
+name = "settings-workspace-detail"
+route = "/settings/workspaces/ws-demo-api"
+scenario = "default"
+wait_for = "section.settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-workspace-detail-expanded"
+route = "/settings/workspaces/ws-demo-api"
+scenario = "default"
+wait_for = "details.thread-worktree summary"
+viewports = ["desktop"]
+actions = [
+  { click = "details.thread-worktree summary" },
+  { click = "details.workspace-section summary" },
+  { wait_for = "details.thread-worktree[open] input" },
+]
+
+[[shots]]
+name = "settings-workspace-keep-modal"
+route = "/settings/workspaces/ws-demo-scratch"
+scenario = "default"
+wait_for = "#workspace-keep-trigger"
+viewports = ["desktop"]
+actions = [
+  { click = "#workspace-keep-trigger" },
+  { wait_for = "section.profile-duplicate-dialog[aria-labelledby='workspace-keep-title']" },
+]
+
+[[shots]]
+name = "settings-workspace-new"
+route = "/settings/workspaces/new"
+scenario = "default"
+wait_for = ".workspace-form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-workspace-new-git"
+route = "/settings/workspaces/new"
+scenario = "default"
+wait_for = "#workspace-source-tab-0"
+viewports = ["desktop"]
+actions = [
+  { click = "#workspace-source-tab-0" },
+  { wait_for = "input[type='url']" },
+]
+
+[[shots]]
+name = "settings-workspace-new-folder"
+route = "/settings/workspaces/new"
+scenario = "default"
+wait_for = "#workspace-source-tab-2"
+viewports = ["desktop"]
+actions = [
+  { click = "#workspace-source-tab-2" },
+  { wait_for = "input[placeholder='/srv/project']" },
+]
+
+[[shots]]
+name = "settings-workspace-edit"
+route = "/settings/workspaces/ws-demo-api/edit"
+scenario = "default"
+wait_for = ".workspace-form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-git-connections"
+route = "/settings/git-connections"
+scenario = "default"
+wait_for = ".git-conn-table"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-git-connections-empty"
+route = "/settings/git-connections"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-git-connection-new"
+route = "/settings/git-connections/new"
+scenario = "default"
+wait_for = "form.git-conn-form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-workflows"
+route = "/settings/workflows"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-workflows-empty"
+route = "/settings/workflows"
+scenario = "empty"
+wait_for = ".workflow-page > p"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-workflows-disabled"
+route = "/settings/workflows"
+scenario = "setup-attention"
+wait_for = ".workflow-page p[role='status']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-workflows-error"
+route = "/settings/workflows"
+scenario = "error"
+wait_for = ".workflow-page p[role='alert']"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "settings-workflow-history"
+route = "/settings/workflows"
+scenario = "default"
+wait_for = ".workflow-record"
+viewports = ["desktop"]
+actions = [
+  { click = ".workflow-record .workflow-actions button:nth-child(4)" },
+  { wait_for = ".workflow-history details summary" },
+  { click = ".workflow-history details summary" },
+  { wait_for = ".workflow-history details[open] ol" },
+]
+
+[[shots]]
+name = "settings-workflow-new"
+route = "/settings/workflows"
+scenario = "default"
+wait_for = ".workflow-heading button:not([disabled])"
+viewports = ["desktop"]
+actions = [
+  { click = ".workflow-heading button" },
+  { wait_for = "form.workflow-editor" },
+]
+
+[[shots]]
+name = "settings-workflow-edit"
+route = "/settings/workflows"
+scenario = "default"
+wait_for = ".workflow-record"
+viewports = ["desktop"]
+actions = [
+  { click = ".workflow-record .workflow-actions button:nth-child(3)" },
+  { wait_for = "form.workflow-editor" },
+]
+
+[[shots]]
+name = "settings-workflow-template"
+route = "/settings/workflows"
+scenario = "default"
+wait_for = ".workflow-heading button:not([disabled])"
+viewports = ["desktop"]
+actions = [
+  { click = ".workflow-heading button" },
+  { wait_for = "form.workflow-editor" },
+  { fill = { selector = "select[aria-label='Run in']", value = "template" } },
+  { wait_for = "select[aria-label='On-demand orchestrator'] option[value='k8s-pod-runner']" },
+  { fill = { selector = "select[aria-label='On-demand orchestrator']", value = "k8s-pod-runner" } },
+  { wait_for = ".workflow-template-meta" },
+]
+
+[[shots]]
+name = "settings-workflow-webhook"
+route = "/settings/workflows"
+scenario = "default"
+wait_for = ".workflow-record"
+viewports = ["desktop"]
+actions = [
+  { click = ".workflow-record .workflow-actions button:nth-child(5)" },
+  { wait_for = ".webhook-panel .webhook-deliveries-table" },
+]
+
+[[shots]]
+name = "settings-skills"
+route = "/settings/skills"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-skills-empty"
+route = "/settings/skills"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-skill-detail"
+route = "/settings/skills/rust-review"
+scenario = "default"
+wait_for = "pre.record-source"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-skill-new"
+route = "/settings/skills/new"
+scenario = "default"
+wait_for = "#skill-source-tab-2"
+viewports = ["desktop"]
+actions = [
+  { click = "#skill-source-tab-2" },
+  { wait_for = "section.settings form input[type='url']" },
+]
+
+[[shots]]
+name = "settings-skill-edit"
+route = "/settings/skills/rust-review/edit"
+scenario = "default"
+wait_for = "section.settings form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-skill-remote-detail"
+route = "/settings/skills/security-audit-skill"
+scenario = "default"
+wait_for = "button.refetch-action-btn"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-skill-remote-failed-detail"
+route = "/settings/skills/broken-remote-cmd"
+scenario = "default"
+wait_for = "button.refetch-action-btn"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-skill-remote-edit"
+route = "/settings/skills/org-coding-standards/edit"
+scenario = "default"
+wait_for = "fieldset.asset-refresh-fieldset"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-assets"
+route = "/settings/assets"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-assets-empty"
+route = "/settings/assets"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-asset-detail"
+route = "/settings/assets/01960000-0000-7000-8000-000000000011_bfcfe6cc078ef126e12493283b75468fc65f6872212c3a04395184b55e1f90c5"
+scenario = "default"
+wait_for = "pre.record-source"
+viewports = ["desktop"]
+actions = [
+  { click = "section.settings details summary" },
+  { wait_for = "section.settings details[open] button.danger" },
+]
+
+[[shots]]
+name = "settings-asset-new"
+route = "/settings/assets/new"
+scenario = "default"
+wait_for = "select[aria-label='Asset profile']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-asset-edit"
+route = "/settings/assets/01960000-0000-7000-8000-000000000011_bfcfe6cc078ef126e12493283b75468fc65f6872212c3a04395184b55e1f90c5/edit"
+scenario = "default"
+wait_for = "#asset-kind-tab-4"
+viewports = ["desktop"]
+actions = [
+  { click = "#asset-kind-tab-4" },
+  { wait_for = "input[aria-label='Asset path']" },
+]
+
+[[shots]]
+name = "settings-secrets"
+route = "/settings/secrets"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-secrets-empty"
+route = "/settings/secrets"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-secret-detail"
+route = "/settings/secrets/sec-demo-git"
+scenario = "default"
+wait_for = ".record-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-secret-new-env"
+route = "/settings/secrets/new"
+scenario = "default"
+wait_for = "input[aria-label='Egress credential slot']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-secret-new-env"
+route = "/settings/secrets/new"
+scenario = "default"
+wait_for = "#secret-kind-tab-1"
+viewports = ["desktop"]
+actions = [
+  { click = "#secret-kind-tab-1" },
+  { wait_for = "input[aria-label='Secret environment variable']" },
+]
+
+[[shots]]
+name = "settings-secret-new-git"
+route = "/settings/secrets/new"
+scenario = "default"
+wait_for = "#secret-kind-tab-2"
+viewports = ["desktop"]
+actions = [
+  { click = "#secret-kind-tab-2" },
+  { wait_for = "#git-auth-kind-tab-1" },
+  { click = "#git-auth-kind-tab-1" },
+  { wait_for = "textarea[aria-label='Git private key']" },
+]
+
+[[shots]]
+name = "settings-secret-new-git-ssh-proxy"
+route = "/settings/secrets/new"
+scenario = "default"
+wait_for = "#secret-kind-tab-2"
+viewports = ["desktop"]
+actions = [
+  { click = "#secret-kind-tab-2" },
+  { wait_for = "#git-auth-kind-tab-1" },
+  { click = "#git-auth-kind-tab-1" },
+  { wait_for = "textarea[aria-label='Git private key']" },
+  { click = "label.check input[type='checkbox']" },
+  { wait_for = "input[aria-label='Git SSH proxy slot']" },
+]
+
+[[shots]]
+name = "settings-secret-edit"
+route = "/settings/secrets/sec-demo-git/edit"
+scenario = "default"
+wait_for = "section.settings form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-machines"
+route = "/settings/machines"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-machines-docker-template"
+route = "/settings/machines"
+scenario = "default"
+wait_for = ".worker-template select option[value='docker-local']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = ".worker-template select", value = "docker-local" } },
+  { wait_for = ".worker-template-facts" },
+]
+
+[[shots]]
+name = "settings-machines-ssh-template"
+route = "/settings/machines"
+scenario = "default"
+wait_for = "section.worker-launch select option[value='ssh-linux-host']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "section.worker-launch select", value = "ssh-linux-host" } },
+  { wait_for = "section.worker-launch p.worker-template-desc" },
+]
+
+[[shots]]
+name = "settings-machines-external-template"
+route = "/settings/machines"
+scenario = "default"
+wait_for = "section.worker-launch select option[value='proxmox-vm']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "section.worker-launch select", value = "proxmox-vm" } },
+  { wait_for = "section.worker-launch dl.worker-template-facts" },
+]
+
+[[shots]]
+name = "settings-machines-aws-ec2"
+route = "/settings/machines"
+scenario = "default"
+wait_for = ".worker-launch select option[value='aws-ec2-docker']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = ".worker-launch select", value = "aws-ec2-docker" } },
+  { wait_for = ".worker-template-desc" },
+]
+
+[[shots]]
+name = "settings-machines-boat"
+route = "/settings/machines"
+scenario = "default"
+wait_for = "section.worker-launch select option[value='boat-microvm']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "section.worker-launch select", value = "boat-microvm" } },
+  { wait_for = "section.worker-launch .worker-template-desc" },
+]
+
+[[shots]]
+name = "settings-machines-empty"
+route = "/settings/machines"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-machine-detail"
+route = "/settings/machines/worker-alpha"
+scenario = "default"
+wait_for = ".capabilities"
+viewports = ["desktop"]
+actions = [
+  { click = "section.settings details summary" },
+  { wait_for = "section.settings details[open] button.danger" },
+]
+
+[[shots]]
+name = "settings-machine-detail-k3s"
+route = "/settings/machines/worker-k3s"
+scenario = "default"
+wait_for = "ul.runtime-limitations"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-machine-enroll"
+route = "/settings/machines/new"
+scenario = "default"
+wait_for = "section.enrollment select option:nth-child(2)"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "section.enrollment input", value = "worker-gamma" } },
+  { fill = { selector = "section.enrollment select", value = "01960000-0000-7000-8000-000000000011" } },
+  { click = "section.enrollment button[type='submit']" },
+  { wait_for = "textarea[aria-label='Orchestrator bootstrap token']" },
+]
+
+[[shots]]
+name = "settings-machine-enroll-error"
+route = "/settings/machines/new"
+scenario = "default"
+wait_for = "section.enrollment select option:nth-child(2)"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "section.enrollment input", value = "bad name!" } },
+  { fill = { selector = "section.enrollment select", value = "01960000-0000-7000-8000-000000000011" } },
+  { click = "section.enrollment button[type='submit']" },
+  { wait_for = "section.enrollment p.error[role='alert']" },
+]
+
+[[shots]]
+name = "settings-runtimes"
+route = "/settings/runtimes"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-runtimes-planned"
+route = "/settings/runtimes"
+scenario = "default"
+wait_for = "details.runtime-planned summary"
+viewports = ["desktop"]
+actions = [
+  { click = "details.runtime-planned summary" },
+  { wait_for = "details.runtime-planned[open] ul.settings-list" },
+]
+
+[[shots]]
+name = "settings-runtimes-error"
+route = "/settings/runtimes"
+scenario = "error"
+wait_for = "section.runtime-page p.error[role='alert']"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "settings-runtime-detail"
+route = "/settings/runtimes/firemage"
+scenario = "default"
+wait_for = "section.runtime-orchestrator"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-runtime-podman"
+route = "/settings/runtimes/podman"
+scenario = "default"
+wait_for = "section.runtime-orchestrator"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-runtime-kubernetes"
+route = "/settings/runtimes/kubernetes"
+scenario = "default"
+wait_for = "section.runtime-orchestrator"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-runtime-libvirt"
+route = "/settings/runtimes/libvirt"
+scenario = "default"
+wait_for = "section.runtime-orchestrator"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-runtime-firecracker"
+route = "/settings/runtimes/firecracker"
+scenario = "default"
+wait_for = "section.runtime-orchestrator"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-runtime-bwrap"
+route = "/settings/runtimes/bwrap"
+scenario = "default"
+wait_for = "section.runtime-orchestrator"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-runtime-planned-detail"
+route = "/settings/runtimes/in-process"
+scenario = "default"
+wait_for = "article.runtime-detail .runtime-footnote"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking"
+route = "/settings/networking"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-networking-empty"
+route = "/settings/networking"
+scenario = "empty"
+wait_for = "ul.settings-list p"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking-tunnels"
+route = "/settings/networking/tunnels"
+scenario = "default"
+wait_for = "section.settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking-tunnels-empty"
+route = "/settings/networking/tunnels"
+scenario = "empty"
+wait_for = "ul.settings-list p"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking-monitor"
+route = "/settings/networking/monitor"
+scenario = "default"
+wait_for = "section.egress-monitor-workbench"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking-policy-detail"
+route = "/settings/networking/policy-policy-egress-api"
+scenario = "default"
+wait_for = "section.egress-simulator"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "input[aria-label='Policy test host']", value = "api.anthropic.com" } },
+  { fill = { selector = "input[aria-label='Policy test addresses']", value = "203.0.113.10" } },
+  { click = "section.egress-simulator button.primary" },
+  { wait_for = ".egress-sim-result" },
+]
+
+[[shots]]
+name = "settings-networking-policy-prompt-detail"
+route = "/settings/networking/policy-policy-egress-prompt"
+scenario = "default"
+wait_for = "section.egress-simulator"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "input[aria-label='Policy test host']", value = "registry.npmjs.org" } },
+  { fill = { selector = "input[aria-label='Policy test addresses']", value = "104.16.25.34" } },
+  { click = "section.egress-simulator button.primary" },
+  { wait_for = ".egress-sim-result" },
+]
+
+[[shots]]
+name = "settings-networking-policy-new"
+route = "/settings/networking/new-policy"
+scenario = "default"
+wait_for = "input[aria-label='Network policy name']"
+viewports = ["desktop"]
+actions = [
+  { click = "fieldset.network-rules .egress-builder-actions button" },
+  { wait_for = ".egress-rule-card" },
+]
+
+[[shots]]
+name = "settings-networking-policy-presets-slot-drawer"
+route = "/settings/networking/new-policy"
+scenario = "default"
+wait_for = ".egress-preset-btn"
+viewports = ["desktop"]
+actions = [
+  { click = ".egress-preset-btn" },
+  { wait_for = ".egress-rule-card" },
+  { click = ".egress-rule-card .egress-rule-controls button[aria-expanded]" },
+  { wait_for = ".slot-picker button.subtle" },
+  { click = ".slot-picker button.subtle" },
+  { wait_for = ".slot-create-drawer" },
+]
+
+[[shots]]
+name = "settings-profile-edit-secrets"
+route = "/settings/profiles/01960000-0000-7000-8000-000000000011/edit"
+scenario = "default"
+wait_for = "form.profile-form"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-secrets" },
+  { wait_for = ".legacy-secret-warning" },
+]
+
+[[shots]]
+name = "settings-networking-policy-edit"
+route = "/settings/networking/policy-policy-egress-api/edit"
+scenario = "default"
+wait_for = "input[aria-label='Network policy name']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking-tunnel-detail"
+route = "/settings/networking/tunnel-tunnel-forge-https"
+scenario = "default"
+wait_for = ".record-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking-tunnel-new"
+route = "/settings/networking/new-tunnel"
+scenario = "default"
+wait_for = "form.network-form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-networking-tunnel-edit"
+route = "/settings/networking/tunnel-tunnel-forge-https/edit"
+scenario = "default"
+wait_for = "form.network-form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-users"
+route = "/settings/users"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-user-detail"
+route = "/settings/users/01960000-0000-7000-8000-000000000001"
+scenario = "default"
+wait_for = ".record-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-user-new"
+route = "/settings/users/new"
+scenario = "default"
+wait_for = "section.settings form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-user-edit"
+route = "/settings/users/01960000-0000-7000-8000-000000000002/edit"
+scenario = "default"
+wait_for = "section.settings details summary"
+viewports = ["desktop"]
+actions = [
+  { click = "section.settings details summary" },
+  { wait_for = "section.settings details[open] input[type='password']" },
+]
+
+[[shots]]
+name = "settings-user-oidc"
+route = "/settings/users/oidc"
+scenario = "default"
+wait_for = "select[aria-label='OIDC user']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-teams"
+route = "/settings/teams"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-teams-empty"
+route = "/settings/teams"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-team-detail"
+route = "/settings/teams/platform"
+scenario = "default"
+wait_for = ".record-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-team-new"
+route = "/settings/teams/new"
+scenario = "default"
+wait_for = "input[aria-label='Team name']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-team-edit"
+route = "/settings/teams/platform/edit"
+scenario = "default"
+wait_for = "input[aria-label='Team name']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-ratecards"
+route = "/settings/ratecards"
+scenario = "default"
+wait_for = "section.settings"
+
+[[shots]]
+name = "settings-ratecards-empty"
+route = "/settings/ratecards"
+scenario = "empty"
+wait_for = ".settings-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-ratecard-detail"
+route = "/settings/ratecards/standard-2026"
+scenario = "default"
+wait_for = ".record-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-ratecard-new"
+route = "/settings/ratecards/new"
+scenario = "default"
+wait_for = "input[aria-label='Rate card version']"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "input[aria-label='Rate card version']", value = "v2-test" } },
+  { click = "section.settings button[type='submit']" },
+  { wait_for = "p.settings-notice[role='status']" },
+]
+
+[[shots]]
+name = "settings-ratecard-edit"
+route = "/settings/ratecards/standard-2026/edit"
+scenario = "default"
+wait_for = "input[aria-label='Rate card version']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "explain-workspaces"
+route = "/explain/workspaces"
+scenario = "default"
+wait_for = "section.settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "explain-git-connections"
+route = "/explain/git-connections"
+scenario = "default"
+wait_for = "section.settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "explain-networking"
+route = "/explain/networking"
+scenario = "default"
+wait_for = "section.settings"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-profile-tabs-agent-tools"
+route = "/settings/profiles/01960000-0000-7000-8000-000000000011/edit"
+scenario = "agent-tools"
+wait_for = "#profile-tab-agent_tools"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-agent_tools" },
+  { wait_for = "#profile-panel-agent_tools:not([hidden]) .agent-tools-profile-tab" },
+]
+
+[[shots]]
+name = "settings-agent-tools"
+route = "/settings/agent-tools"
+scenario = "agent-tools"
+wait_for = ".agent-tools-table"
+viewports = ["desktop"]
+
+[[shots]]
+name = "panel-agent-tools"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "agent-tools"
+wait_for = ".agent-message"
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(6)" },
+  { wait_for = ".agent-tools-panel .at-audit-table" },
+]
+
+# --- Browser Preview Tab ---
+
+[[shots]]
+name = "panel-preview-active"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(7)" },
+  { wait_for = ".browser-preview iframe.preview-iframe" },
+]
+
+[[shots]]
+name = "panel-preview-mobile"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(7)" },
+  { wait_for = ".browser-preview iframe.preview-iframe" },
+  { click = "button[aria-label='Mobile 390px']" },
+  { wait_for = ".preview-frame-wrap.viewport-mobile" },
+]
+
+[[shots]]
+name = "panel-preview-unavailable"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-rich"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Workspace']" },
+  { click = ".workspace-tabs button:nth-child(7)" },
+  { wait_for = ".browser-preview .preview-unavailable" },
+]
+
+# --- Rich Multimedia, Mermaid, MathML, and Workspace File Viewers ---
+
+[[shots]]
+name = "workbench-session-multimedia"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-multimedia"
+wait_for = ".mermaid-block .mermaid-svg"
+clip = "viewport"
+
+[[shots]]
+name = "workspace-viewer-markdown"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-multimedia"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Workspace']" },
+  { wait_for = ".file-list button" },
+  { click = "button:has-text('README.md')" },
+  { wait_for = ".workspace-rich-body .mermaid-svg" },
+]
+
+[[shots]]
+name = "workspace-viewer-json"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-multimedia"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Workspace']" },
+  { wait_for = ".file-list button" },
+  { click = "button:has-text('schema.json')" },
+  { wait_for = ".json-tree" },
+]
+
+[[shots]]
+name = "workspace-viewer-csv"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-multimedia"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Workspace']" },
+  { wait_for = ".file-list button" },
+  { click = "button:has-text('metrics.csv')" },
+  { wait_for = ".csv-table" },
+]
+
+[[shots]]
+name = "workspace-viewer-pdf"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "session-multimedia"
+wait_for = ".agent-message"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "button[aria-label='Workspace']" },
+  { wait_for = ".file-list button" },
+  { click = "button:has-text('architecture.pdf')" },
+  { wait_for = "iframe.pdf-frame" },
+]
+
+# --- Browser Web Push & Composer Stash Manager ---
+
+[[shots]]
+name = "settings-me-info-web-push"
+route = "/settings/me/info"
+scenario = "default"
+wait_for = ".push-notification-settings .push-device-row"
+viewports = ["desktop"]
+
+[[shots]]
+name = "composer-stash-drawer"
+route = "/sessions/01960000-0000-7000-8000-000000000101"
+scenario = "default"
+wait_for = ".composer-stash-trigger"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".composer-stash-trigger" },
+  { wait_for = "#stash-manager-drawer" },
+]
+
+# --- Governed External MCP Catalog & Generic ACP Harness Adapter ---
+
+[[shots]]
+name = "settings-mcp-servers"
+route = "/settings/mcp-servers"
+scenario = "default"
+wait_for = "table.mcp-catalog-table"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-mcp-servers-edit"
+route = "/settings/mcp-servers/linear-mcp/edit"
+scenario = "default"
+wait_for = "section.settings form"
+viewports = ["desktop"]
+
+[[shots]]
+name = "settings-profile-mcp-acp"
+route = "/settings/profiles/01960000-0000-7000-8000-000000000011/edit"
+scenario = "default"
+wait_for = "#profile-tab-mcp_servers"
+viewports = ["desktop"]
+actions = [
+  { click = "#profile-tab-mcp_servers" },
+  { wait_for = "#profile-panel-mcp_servers:not([hidden]) .choice-list" },
+]
+
+[[shots]]
+name = "workbench-composer-acp"
+route = "/"
+scenario = "default"
+wait_for = "details.launch-context summary"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "details.launch-context summary" },
+  { wait_for = "select[aria-label='Harness'] option[value='acp:cursor']" },
+  { fill = { selector = "select[aria-label='Harness']", value = "acp:cursor" } },
+  { sleep_ms = 120 },
+]

@@ -1,0 +1,16 @@
+[package]
+name = "mochiba-orch-editor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+[dependencies]
+tracing.workspace = true
+tokio.workspace = true
+tempfile.workspace = true
+orch-runtime.workspace = true
+nix.workspace = true
+[dev-dependencies]
+serde_json.workspace = true
+[lints]
+workspace = true

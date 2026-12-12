@@ -1,0 +1,45 @@
+/* Workspace panel tab strip — Obsidian Precision. */
+.workbench .workspace-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 10px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.workbench .workspace-tabs button {
+    position: relative;
+    min-height: 40px;
+    padding: 0 10px;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 0;
+    border-radius: 0;
+}
+
+.workbench .workspace-tabs button:hover {
+    color: var(--text);
+    background: transparent;
+}
+
+.workbench .workspace-tabs button.active {
+    background: transparent !important;
+    color: var(--text) !important;
+}
+
+.workbench .workspace-tabs button[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 8px 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent);
+}
+
+.workbench .workspace-tabs button:focus-visible {
+    outline-offset: -3px;
+}

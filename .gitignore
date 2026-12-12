@@ -1,0 +1,26 @@
+/target
+signing
+*.log
+data/signing
+# Local secrets — copy .env.example instead.
+.env
+# Dev server data (db + logs).
+/data/dev/run/
+/data/tests/run/
+/data/tmp
+*.db
+*.db-wal
+*.db-shm
+# Built web frontend (`just cargo-ui-build` and `just cargo-ui-build-preview`).
+/dist/*
+!/dist/.gitkeep
+/dist-preview/
+# Local screenshot renders (`forge-ci uishot`).
+/design/.renders/
+# Python caches from the design scripts.
+__pycache__/
+*.py[cod]
+.claude/settings.local.json
+rustc-ice-*
+
+/webui/dist/

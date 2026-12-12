@@ -1,0 +1,258 @@
+/* Flush horizontal-tab terminal workspace — Obsidian Precision. */
+
+.terminal-workspace {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: light-dark(#fafafa, #050507);
+    border: 0;
+    overflow: hidden;
+}
+
+.terminal-workspace-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 34px;
+    padding: 2px 10px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    flex: none;
+}
+
+.terminal-workspace-toolbar strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+    margin-right: auto;
+}
+
+.terminal-workspace-toolbar button {
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    padding: 4px 7px;
+    font-size: 12px;
+    font-weight: 500;
+    min-width: 28px;
+    min-height: 26px;
+}
+
+.terminal-workspace-toolbar button:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+/* Horizontal top tab strip replacing the old 122px vertical right rail */
+.terminal-workspace-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.terminal-tab-rail {
+    order: -1;
+    width: 100%;
+    flex: none;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2px;
+    padding: 0 8px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    border-left: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.terminal-tab-rail button {
+    position: relative;
+    border: 0;
+    border-radius: 0;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 6px 10px;
+    white-space: nowrap;
+    background: transparent;
+    color: var(--muted);
+    min-height: 30px;
+}
+
+.terminal-tab-rail button:hover {
+    color: var(--text);
+    background: transparent;
+}
+
+.terminal-tab-rail button[aria-selected="true"] {
+    background: transparent;
+    color: var(--text);
+}
+
+.terminal-tab-rail button[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent);
+}
+
+.terminal-tab-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+}
+
+.terminal-grid {
+    display: grid;
+    height: 100%;
+    min-height: 100%;
+}
+
+.terminal-tab-hidden {
+    display: none;
+}
+
+.terminal-workspace .terminal-panel {
+    margin: 0;
+    resize: none;
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+    overflow: hidden;
+}
+
+.terminal-workspace .terminal-toolbar {
+    font-size: 11px;
+    gap: 4px;
+    padding: 3px 8px;
+    flex-wrap: wrap;
+    min-height: 28px;
+    background: color-mix(in srgb, var(--panel) 80%, var(--canvas));
+    border-bottom: 1px solid var(--border);
+}
+
+.terminal-workspace .terminal-toolbar span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.terminal-workspace .terminal-toolbar button {
+    padding: 2px 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+}
+
+.terminal-workspace .terminal-toolbar button:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.terminal-workspace .terminal-toolbar .terminal-ask-selection:not(:disabled) {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--text);
+}
+
+.terminal-workspace .terminal-toolbar .terminal-ask-selection:disabled {
+    opacity: 0.45;
+}
+
+.terminal-workspace .terminal-keyboard {
+    overflow: hidden;
+}
+
+.terminal-workspace .terminal-screen {
+    min-height: 0;
+    max-height: none;
+    min-width: 0;
+    overflow: hidden;
+    padding: 8px 10px;
+    font-size: var(--terminal-font-size);
+    line-height: 1.3;
+    font-family: var(--font-mono);
+    background: light-dark(#fafafa, #050507);
+}
+
+.terminal-cell-measure {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: pre;
+    font: inherit;
+}
+
+.terminal-workspace button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.terminal-workspace .terminal-history-gap {
+    flex: none;
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--muted);
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.terminal-workspace .terminal-unavailable {
+    margin: 0;
+    padding: 14px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+@media (max-width: 760px) {
+    .terminal-tab-rail {
+        padding: 0 6px;
+    }
+    .terminal-tab-rail button {
+        padding: 6px 8px;
+        font-size: 11px;
+        min-height: 32px;
+    }
+    .terminal-workspace-toolbar {
+        gap: 1px;
+        padding: 2px 6px;
+    }
+    .terminal-workspace-toolbar button {
+        padding: 5px;
+        min-width: 28px;
+    }
+    .terminal-workspace .terminal-grid {
+        overflow: auto;
+    }
+    .terminal-workspace .terminal-toolbar {
+        gap: 2px;
+        padding: 3px 6px;
+    }
+    .terminal-workspace .terminal-toolbar button {
+        padding: 3px 5px;
+        min-height: 24px;
+    }
+}

@@ -1,0 +1,25 @@
+[package]
+name = "mochiba-deployer-ssh"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+deployer.workspace = true
+mochiba-private-files.workspace = true
+nix.workspace = true
+serde.workspace = true
+tar.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

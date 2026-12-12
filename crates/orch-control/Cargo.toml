@@ -1,0 +1,53 @@
+[package]
+name = "mochiba-orch-control"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# Tracing uses the library name in operator-configured log filters.
+[lib]
+name = "orch_control"
+
+[dependencies]
+mochiba-checkpoint.workspace = true
+mochiba-egress-engine.workspace = true
+gatehouse-trace-context.workspace = true
+orch-workspace-git.workspace = true
+tracing.workspace = true
+gatehouse-identity.workspace = true
+async-trait.workspace = true
+libc.workspace = true
+nix.workspace = true
+tempfile.workspace = true
+futures-util.workspace = true
+gatehouse-wire.workspace = true
+hex.workspace = true
+orch-assets.workspace = true
+orch-core.workspace = true
+orch-driver.workspace = true
+orch-filesystem.workspace = true
+orch-mcp.workspace = true
+orch-network.workspace = true
+orch-runtime.workspace = true
+orch-secrets.workspace = true
+prost.workspace = true
+serde.workspace = true
+sha2.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tonic.workspace = true
+tonic-prost.workspace = true
+url.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+gatehouse-logging.workspace = true
+uuid.workspace = true
+rcgen.workspace = true
+orch-testkit.workspace = true
+
+[lints]
+workspace = true

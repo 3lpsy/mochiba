@@ -1,0 +1,81 @@
+[package]
+name = "mochiba-gatehouse"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+[dependencies]
+mochiba-accounts.workspace = true
+mochiba-enrollment.workspace = true
+mochiba-gateway.workspace = true
+mochiba-http-lifecycle.workspace = true
+mochiba-notification-delivery.workspace = true
+mochiba-router.workspace = true
+mochiba-sessions.workspace = true
+mochiba-source-control.workspace = true
+mochiba-state.workspace = true
+mochiba-transcription.workspace = true
+mochiba-workers.workspace = true
+mochiba-workspaces.workspace = true
+gatehouse-telemetry.workspace = true
+gatehouse-api.workspace = true
+gatehouse-cli.workspace = true
+gatehouse-logging.workspace = true
+orch-logging.workspace = true
+tracing.workspace = true
+x509-parser.workspace = true
+rustls-pemfile.workspace = true
+async-trait.workspace = true
+orch-config.workspace = true
+orch-bwrap.workspace = true
+orch-control.workspace = true
+orch-mcp.workspace = true
+gatehouse-vault.workspace = true
+rcgen.workspace = true
+serde.workspace = true
+zeroize.workspace = true
+axum.workspace = true
+libc.workspace = true
+tempfile.workspace = true
+tonic.workspace = true
+tokio-stream.workspace = true
+gatehouse-wire.workspace = true
+gatehouse-oidc.workspace = true
+orch-runtime.workspace = true
+gatehouse-server.workspace = true
+gatehouse-store.workspace = true
+gatehouse-identity.workspace = true
+gatehouse-orch.workspace = true
+clap.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+tracing-subscriber.workspace = true
+# Credential-free provider CLIs the integration tests copy in as `claude`, `codex` and `opencode`.
+[[bin]]
+name = "gatehouse-mock-provider"
+path = "mock-provider/main.rs"
+test = false
+doctest = false
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+thirtyfour.workspace = true
+futures-util.workspace = true
+base64.workspace = true
+uuid.workspace = true
+reqwest.workspace = true
+hyper = { workspace = true, features = ["server", "http1"] }
+hyper-util = { workspace = true, features = ["tokio"] }
+http-body-util.workspace = true
+tokio-rustls.workspace = true
+sha2.workspace = true
+url.workspace = true
+prost.workspace = true
+opentelemetry-proto.workspace = true
+gatehouse-trace-context.workspace = true
+
+[[bin]]
+name = "gatehouse"
+path = "src/main.rs"

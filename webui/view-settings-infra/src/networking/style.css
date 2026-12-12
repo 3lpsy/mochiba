@@ -1,0 +1,467 @@
+/* Networking policy, service-centric egress builder, simulator, and inspector: Obsidian Precision. */
+
+.settings .network-form {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 960px;
+}
+
+.settings .network-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.settings .network-fields > label,
+.settings .network-rule label,
+.settings .egress-rule-grid label,
+.settings .egress-policy-header-grid label,
+.settings .slot-picker label:not(.check) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.settings .network-fields .check,
+.settings .egress-toggles-bar .check,
+.settings .egress-rule-head .check,
+.settings .slot-picker label.check,
+.settings .egress-attach-list label.check {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+}
+
+.settings .slot-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 8px 10px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+}
+
+.settings .egress-policy-header-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) minmax(140px, 0.8fr);
+    gap: 12px;
+}
+
+.settings .egress-toggles-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.settings .network-mode-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings .network-fields .network-mode-option {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.settings .network-fields .network-mode-option input {
+    margin-top: 3px;
+}
+
+.settings .network-mode-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.settings .network-mode-copy strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings .network-fields fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.settings .egress-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.settings .egress-preset-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-align: left;
+    cursor: pointer;
+}
+
+.settings .egress-preset-btn:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+}
+
+.settings .egress-preset-btn strong {
+    font-size: 12.5px;
+    color: var(--text);
+}
+
+.settings .egress-preset-btn small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.settings .network-rules {
+    border-top: 1px solid var(--border) !important;
+    padding-top: 16px !important;
+}
+
+.settings .egress-service-group {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--canvas);
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.settings .egress-service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.settings .egress-rule-card {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings .egress-rule-card:last-child {
+    border-bottom: 0;
+}
+
+.settings .egress-rule-card.invalid {
+    border-left: 3px solid var(--danger);
+}
+
+.settings .egress-rule-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.settings .egress-rule-order {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    cursor: grab;
+}
+
+.settings .egress-rule-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.settings .egress-rule-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.settings .egress-rule-summary {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.settings .egress-rules-legend-row,
+.settings .egress-known-hosts-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.settings .egress-view-toggle,
+.settings .egress-self-hosted-prompt,
+.settings .egress-tofu-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.settings .egress-self-hosted-prompt,
+.settings .egress-tofu-preview {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+}
+
+.settings .egress-self-hosted-prompt input {
+    flex: 1 1 200px;
+}
+
+.settings .egress-preset-confirm {
+    margin: 8px 0 0;
+    color: var(--success);
+    font-size: 12px;
+}
+
+.settings .egress-near-misses {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--warning);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+}
+
+.settings .egress-rule-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.settings .egress-rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+}
+
+.settings .egress-subblock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.settings .egress-subblock-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.settings .egress-method-toggles,
+.settings .egress-path-chips,
+.settings .egress-path-add,
+.settings .slot-picker-row,
+.settings .egress-builder-actions,
+.settings .egress-quick-paste {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.settings .egress-path-add input,
+.settings .egress-quick-paste input,
+.settings .slot-picker-row label {
+    flex: 1 1 220px;
+}
+
+.settings .egress-path-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+}
+
+.settings .egress-path-chip .chip-remove {
+    padding: 0 4px;
+    min-height: 18px;
+    font-size: 11px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.settings .slot-create-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: var(--canvas);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+}
+
+.settings .fingerprint-list {
+    margin: 0;
+    padding-left: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.settings .egress-inline-error {
+    color: var(--danger);
+    font-size: 12px;
+    margin: 0;
+}
+
+.settings .egress-inline-warn {
+    color: var(--warning);
+    font-size: 12px;
+    margin: 0;
+}
+
+.settings .egress-simulator {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.settings .egress-sim-result {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.settings .egress-sim-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.settings .network-rule {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.8fr) minmax(160px, 1.5fr) minmax(90px, 0.6fr) minmax(110px, 0.8fr);
+    gap: 14px;
+    margin: 12px 0;
+    padding: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    align-items: start;
+}
+
+.settings .network-rule button {
+    grid-column: 1 / -1;
+    justify-self: end;
+}
+
+.settings .network-form .field-help {
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.settings .egress-detail-rules,
+.settings .egress-attach-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+}
+
+.settings .egress-rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.settings .egress-rules-table th,
+.settings .egress-rules-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.settings .egress-rules-table th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.settings .egress-rules-table tr.is-disabled {
+    opacity: 0.55;
+}
+
+.settings .egress-rules-table .mono {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+}
+
+.settings .egress-attach-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+@media (max-width: 760px) {
+    .settings .egress-policy-header-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .settings .network-rule {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

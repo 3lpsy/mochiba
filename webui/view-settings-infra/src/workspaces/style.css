@@ -1,0 +1,138 @@
+/* Workspaces settings forms — Obsidian Precision. */
+
+.settings .workspace-form {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+}
+
+.settings .workspace-fields {
+    display: grid;
+    gap: 20px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.settings .workspace-fields > label,
+.settings .workspace-section label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
+}
+
+.settings .workspace-fields .check,
+.settings .workspace-section .check {
+    flex-direction: row;
+    align-items: center;
+}
+
+.settings .workspace-form .profile-tabs {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+}
+
+.settings .workspace-form .profile-tabs button {
+    white-space: normal;
+    padding: 10px 8px;
+    font-size: 13px;
+}
+
+.settings .workspace-profiles {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.settings .workspace-profiles .choice-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 24px;
+}
+
+.settings .workspace-section {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+}
+
+.settings .workspace-section summary {
+    cursor: pointer;
+    padding: 6px 0;
+    font-weight: 500;
+}
+
+.settings .workspace-section[open] > summary {
+    margin-bottom: 16px;
+}
+
+.settings .workspace-section > label,
+.settings .workspace-section > fieldset,
+.settings .workspace-section > .fields-grid {
+    margin-top: 16px;
+}
+
+.settings .workspace-section > p {
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.settings .workspace-section fieldset {
+    border: 0;
+    padding: 0;
+}
+
+.settings .workspace-search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 360px;
+    margin: 18px 0;
+}
+
+.settings .workspace-search input {
+    width: 100%;
+    padding: 8px 11px;
+}
+
+.settings .workspace-form .field-help {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.55;
+    font-size: 12.5px;
+}
+
+.settings .workspace-form .settings-actions {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+}
+
+@media (max-width: 640px) {
+    .settings .workspace-form .profile-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+    .settings .workspace-form .profile-tabs button {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        text-align: left;
+        padding: 10px 12px;
+    }
+    .settings .workspace-form .profile-tabs button.active {
+        border-color: var(--accent) !important;
+    }
+    .settings .workspace-profiles .choice-list {
+        grid-template-columns: 1fr;
+    }
+    .settings .workspace-form {
+        padding: 16px 0;
+    }
+}

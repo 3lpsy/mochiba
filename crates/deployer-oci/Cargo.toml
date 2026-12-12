@@ -1,0 +1,24 @@
+[package]
+name = "mochiba-deployer-oci"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+deployer.workspace = true
+flate2.workspace = true
+hex.workspace = true
+libc.workspace = true
+orch-image-ref.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tar.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

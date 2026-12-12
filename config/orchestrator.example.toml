@@ -1,0 +1,196 @@
+[orchestrator]
+data_dir = "../data/orchestrator"
+session_home_root = "../data/orchestrator/sessions"
+# Supported backends: local, docker, podman, firemage, kubernetes, libvirt, firecracker, bwrap
+backend = "local"
+# Optional placement override: host, shared_container, kubernetes_pod, virtual_machine
+# placement = "host"
+allowed_workspace_roots = [".."]
+# shared_storage_roots = { team-nfs = "/mnt/shared-workspaces" }
+# workspace_git_origins = ["https://git.example.com", "ssh://git.example.com"]
+# workspace_git_ca_file = "/etc/gatehouse/git-ca.pem"
+# workspace_git_ssh_known_hosts_file = "/etc/gatehouse/git-known-hosts"
+# Optional direct-HTTPS endpoint and CA bundle for Kubernetes, libvirt, or Firecracker agent-tool sessions:
+# agent_tools_endpoint = "https://gatehouse.example.com"
+# agent_tools_ca_file = "/etc/gatehouse/ca.pem"
+# mcp_bridge_executable = "/usr/local/bin/gatehouse"
+max_sessions = 8
+shutdown_grace_ms = 10000
+
+[local]
+current_identity = true
+allow_root = false
+allowed_uids = []
+allowed_gids = []
+
+[network]
+# Enable the per-session authenticated egress policy proxy (local, docker, podman, kubernetes, libvirt, firecracker, bwrap).
+enabled = false
+# Enable ephemeral per-session CA TLS interception for policies with tls = "intercept".
+tls_interception = false
+# Enable local session service tunnels (browser previews and admin service grants; local backend only).
+service_tunnels = false
+# Host loopback ports blocked from session loopback previews (for example colocated Gatehouse listeners).
+reserved_loopback_ports = []
+# Use 127.0.0.1 (or ::1) for local and bwrap sessions, or a specific non-loopback unicast IP for container/pod/VM runtimes.
+bind_address = "127.0.0.1"
+# Optional explicit DNS server IPs allowed through per-session firewall rules (empty blocks direct DNS).
+dns_servers = []
+# Interactive prompt hold timeout in seconds (5..=300).
+prompt_timeout_seconds = 60
+upstream_ca_files = []
+
+[docker]
+executable = "docker"
+network = "none"
+# network_isolation_enabled = false
+# firewall_engine = "nftables" # or "iptables"
+# firewall_bin = "/usr/sbin/nft"
+memory_bytes = 4294967296
+cpu_cores = 2.0
+pids = 512
+tmpfs_bytes = 67108864
+uid = 10001
+gid = 10001
+allow_root = false
+# default_image = "registry.example/agent@sha256:<64 hexadecimal characters>"
+
+# [kubernetes]
+# api_url = "https://kubernetes.default.svc"
+# namespace = "gatehouse-sessions"
+# token_file = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+# ca_file = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+# default_image = "registry.example/agent@sha256:<64 hexadecimal characters>"
+# memory_bytes = 4294967296
+# cpu_cores = 2.0
+# ephemeral_storage_bytes = 1073741824
+# tmpfs_bytes = 67108864
+# uid = 10001
+# gid = 10001
+# # runtime_class_name = "gvisor"
+# # service_account_name = "gatehouse-session"
+# # image_pull_secrets = ["registry-creds"]
+# dns_policy = "cluster_first"
+# termination_grace_seconds = 30
+# network_policy_enforcement = false
+# network_policy_allow_cluster_dns = true
+# enable_exec_pty = true
+# enable_port_forward = true
+# workspace_secret_max_bytes = 786432
+
+# [libvirt]
+# connection_uri = "qemu:///system"
+# network = "default"
+# # nwfilter = "gatehouse-egress"
+# network_isolation_enabled = false
+# enable_guest_pty = true
+# enable_port_forward = true
+# image_source = "oci_container"
+# # default_image = "registry.example/agent@sha256:<64 hexadecimal characters>"
+# # kernel_path = "/var/lib/gatehouse/libvirt/vmlinuz"
+# # initrd_path = "/var/lib/gatehouse/libvirt/initrd.img"
+# # base_disk_image = "/var/lib/libvirt/images/gatehouse-base.qcow2"
+# vcpus = 2
+# memory_bytes = 4294967296
+# disk_bytes = 10737418240
+# uid = 10001
+# gid = 10001
+# allow_root = false
+# supervisor_transport = "virtio_serial"
+
+# [firecracker]
+# firecracker_bin = "firecracker"
+# jailer_bin = "/usr/bin/jailer"
+# jailer_uid = 10001
+# jailer_gid = 10001
+# state_dir = "../data/orchestrator/firecracker"
+# boot_mode = "oci_image" # or "byo_drive"
+# kernel_image_path = "/var/lib/mochiba/kernels/vmlinux"
+# kernel_image_sha256 = "<64 hexadecimal characters>"
+# boot_args = "console=ttyS0 reboot=k panic=1 pci=off"
+# default_image = "registry.example/agent@sha256:<64 hexadecimal characters>"
+# rootfs_image_path = "/var/lib/mochiba/images/rootfs.ext4"
+# rootfs_image_sha256 = "<64 hexadecimal characters>"
+# vcpu_count = 2
+# memory_mib = 2048
+# rootfs_size_mib = 4096
+# scratch_size_mib = 512
+# workspace_size_mib = 1024
+# mkfs_ext4_bin = "mkfs.ext4"
+# vsock_cid_min = 100
+# vsock_cid_max = 65535
+# vsock_supervisor_port = 5200
+# vsock_port_forward_port = 5201
+# network_enabled = false
+# network_isolation_enabled = false
+# firewall_engine = "nftables" # or "iptables"
+# # firewall_bin = "/usr/sbin/nft"
+# enable_guest_pty = true
+# enable_port_forward = true
+# tap_prefix = "ghfc"
+# uid = 10001
+# gid = 10001
+# allow_root = false
+
+# [bwrap]
+# bwrap_bin = "bwrap"
+# # Optional pasta binary for --splice-only network mode (used when enable_pasta = true):
+# # pasta_bin = "pasta"
+# state_dir = "../data/orchestrator/bwrap"
+# ro_bind_paths = [
+#   "/usr",
+#   "/lib",
+#   "/lib64",
+#   "/bin",
+#   "/sbin",
+#   "/etc/ssl",
+#   "/etc/ca-certificates",
+#   "/etc/resolv.conf",
+#   "/etc/hosts",
+#   "/etc/nsswitch.conf",
+# ]
+# tmpfs_size_mib = 64
+# enable_netns_isolation = true
+# # Set enable_pasta = true to use pasta --splice-only instead of the zero-NIC UDS egress bridge.
+# # For both modes, network.bind_address must be a loopback IP (127.0.0.1 or ::1).
+# enable_pasta = false
+# # Optional resource limits applied via RLIMIT_AS (virtual address space, not cgroup RSS) and per-UID RLIMIT_NPROC:
+# # max_memory_mib = 4096
+# # max_pids = 512
+
+[harness.codex]
+enabled = true
+executable = "codex"
+# image = "registry.example/gatehouse-codex@sha256:<64 hexadecimal characters>"
+
+[harness.claude]
+enabled = true
+executable = "claude"
+max_line_bytes = 1048576
+# image = "registry.example/gatehouse-claude@sha256:<64 hexadecimal characters>"
+
+[harness.opencode]
+enabled = true
+executable = "opencode"
+startup_timeout_ms = 15000
+request_timeout_ms = 15000
+container_port = 4096
+max_sse_reconnects = 3
+# Docker/Podman publish container_port on 127.0.0.1; Kubernetes, libvirt, and
+# Firecracker forward guest 127.0.0.1:container_port over private loopback channels.
+# image = "registry.example/gatehouse-opencode@sha256:<64 hexadecimal characters>"
+
+[harness.antigravity]
+enabled = false
+executable = "agy"
+# image = "registry.example/antigravity@sha256:<64 hexadecimal characters>"
+
+# Generic ACP v1 CLI agents (profiles select by ID; host paths are never exposed over HTTP):
+# [acp.agents.cursor]
+# enabled = true
+# label = "Cursor Agent"
+# executable = "/usr/local/bin/cursor-agent"
+# args = ["--acp"]
+# startup_timeout_ms = 45000
+# add_dir_flag = "--add-dir"
+# image = "registry.example/gatehouse-cursor@sha256:<64 hexadecimal characters>"

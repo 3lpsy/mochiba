@@ -1,0 +1,7 @@
+# The browser RUM SDK that fetch-rum-sdk.sh downloads and checks. A bump requires reviewing the new tarball's
+# source and updating the pin in every repository that carries it.
+package = "@openobserve/browser-rum"
+version = "0.4.3"
+tarball_sha256 = "1bd7ba5da5dcb5c3e434d8da1518ed94636f239d62fa23df88c40aaa5fdebecf"
+bundle_sha256 = "72c8f7bb523c4c5d00273dd0817e583d53b813178c65f4afa8d524d31b2bfb81"
+license_sha256 = "39706e010d51ea9c85abcc5559ff1b0b483d37e84b0fefaacb039fb8beddeeca"

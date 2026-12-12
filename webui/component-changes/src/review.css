@@ -1,0 +1,599 @@
+/* Git review diff & inline comment panel — Obsidian Precision. */
+
+.workspace-view.changes-view {
+    padding: 0;
+    background: var(--canvas);
+}
+
+.changes-view .changes {
+    --diff-rule: var(--border);
+    --addition: var(--success);
+    --deletion: var(--danger);
+    --diff-mono: var(--font-mono);
+    container-type: inline-size;
+    padding: 0;
+    color: var(--text);
+}
+
+.changes [hidden] {
+    display: none;
+}
+
+.changes > p,
+.changes .file-change > p {
+    margin: 0;
+    padding: 14px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.changes button,
+.changes summary {
+    font-size: 12px;
+}
+
+.changes .review-toolbar,
+.changes .patch-header,
+.changes .file-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    padding: 5px 12px;
+    border-bottom: 1px solid var(--diff-rule);
+}
+
+.changes .review-toolbar {
+    background: var(--panel);
+    min-height: 38px;
+}
+
+.changes .review-toolbar button,
+.changes .file-actions button,
+.changes .diff-layout button {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    color: var(--muted);
+    background: transparent;
+    border-radius: var(--radius-sm);
+    min-height: 28px;
+    padding: 3px 8px;
+}
+
+.changes .review-toolbar button:hover,
+.changes .file-actions button:hover,
+.changes .diff-layout button:hover,
+.changes .review-toolbar button[aria-expanded="true"] {
+    color: var(--text);
+    background: var(--surface-hover);
+}
+
+.review-branch,
+.review-toolbar-end,
+.changes .patch-counts,
+.changes .diff-layout {
+    display: flex;
+    align-items: center;
+}
+
+.review-toolbar-end {
+    margin-left: auto;
+    gap: 3px;
+}
+
+.review-branch {
+    gap: 6px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text);
+}
+
+.changes .files-trigger {
+    border-left: 1px solid var(--diff-rule);
+    border-radius: 0;
+}
+
+.changes .review-picker,
+.changes .review-tools {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.changes .review-picker {
+    max-height: min(45vh, 25rem);
+    overflow: auto;
+}
+
+.review-picker h3 {
+    margin: 6px 4px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.changed-files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.change-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 7px 8px;
+    background: transparent;
+}
+
+.change-row:hover {
+    background: var(--surface-hover);
+}
+
+.review-picker .change-row[aria-pressed="true"],
+.change-row.active {
+    border-radius: var(--radius-sm);
+    background: var(--surface-active) !important;
+}
+
+.change-status {
+    min-width: 0;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--warning);
+}
+
+.change-path {
+    flex: 1;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.review-picker .change-row small {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    font-size: 11px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.review-tools > section {
+    margin: 2px 0;
+}
+
+.review-tools > section > button:first-child {
+    text-align: left;
+    justify-content: flex-start;
+    padding: 6px 8px;
+    border: 0;
+    width: 100%;
+}
+
+.review-tools > section > button[aria-expanded="true"] {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.review-tools > section > button[aria-expanded]::after {
+    margin-left: auto;
+}
+
+.changes .file-change {
+    margin: 0;
+}
+
+.changes .patch-header {
+    position: relative;
+    min-height: 38px;
+    gap: 7px;
+    background: color-mix(in srgb, var(--panel) 65%, var(--canvas));
+}
+
+.patch-header > svg {
+    flex: none;
+    color: var(--muted);
+}
+
+.patch-name {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.patch-name strong,
+.patch-name span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.patch-name strong {
+    font: 500 12.5px/1.4 var(--diff-mono);
+}
+
+.patch-name span {
+    color: var(--muted);
+    font-size: 11.5px;
+    flex: 0 4 auto;
+}
+
+.patch-counts {
+    gap: 6px;
+    white-space: nowrap;
+    font: 500 12px var(--diff-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.added-count {
+    color: var(--addition);
+}
+
+.removed-count {
+    color: var(--deletion);
+}
+
+.changes .diff-layout {
+    gap: 2px;
+    padding-left: 6px;
+    border-left: 1px solid var(--diff-rule);
+}
+
+.changes .diff-layout button {
+    padding: 4px;
+    width: 28px;
+}
+
+.changes .diff-layout [aria-pressed="true"] {
+    color: var(--text);
+    background: var(--surface-active);
+    border-color: var(--border);
+    text-decoration: none;
+}
+
+.changes .review-patch {
+    max-height: none;
+    overflow-x: auto;
+    color: var(--text);
+    font: 12.5px/1.6 var(--diff-mono);
+    tab-size: 4;
+}
+
+.changes .review-patch:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+}
+
+.changes .diff-cell {
+    display: grid;
+    grid-template-columns: var(--line-width, 4ch) 1.8ch minmax(0, 1fr);
+    align-items: start;
+    min-width: 0;
+    border-left: 2px solid transparent;
+    padding-right: 10px;
+    color: var(--text);
+}
+
+.changes .diff-cell code {
+    padding-block: 1px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+}
+
+.changes .diff-cell button {
+    align-self: stretch;
+    border: 0;
+    border-radius: 0;
+    padding: 1px 5px 1px 0;
+    min-width: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+    line-height: inherit;
+    text-align: right;
+    align-content: start;
+}
+
+.changes .diff-cell .line-anchor:hover,
+.changes .diff-cell .line-anchor[aria-pressed="true"] {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.changes .diff-cell button:focus-visible {
+    outline-offset: -2px;
+}
+
+.diff-sign {
+    padding-top: 1px;
+    user-select: none;
+    text-align: center;
+}
+
+.changes .diff-added {
+    background: color-mix(in srgb, var(--addition) 12%, transparent);
+    border-left-color: var(--addition);
+}
+
+.changes .diff-removed {
+    background: color-mix(in srgb, var(--deletion) 12%, transparent);
+    border-left-color: var(--deletion);
+}
+
+.diff-added .diff-sign {
+    color: var(--addition);
+}
+
+.diff-removed .diff-sign {
+    color: var(--deletion);
+}
+
+.changes .diff-meta {
+    display: block;
+    padding: 4px 12px;
+    color: var(--muted);
+    background: var(--panel);
+    font-size: 11px;
+}
+
+.changes .review-patch.split .review-row {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.changes .review-patch.split .review-row > .diff-cell + .diff-cell {
+    border-left: 1px solid var(--border);
+}
+
+.changes .review-patch.split .review-row.metadata {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.changes .patch-metadata {
+    margin: 0;
+    padding: 6px 12px;
+    color: var(--muted);
+    font: inherit;
+}
+
+.changes .file-actions {
+    justify-content: flex-end;
+    gap: 4px;
+    border-top: 1px solid var(--diff-rule);
+    border-bottom: 0;
+}
+
+.file-status {
+    margin-right: auto;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.changes .diff-note {
+    margin: 0;
+    padding: 12px;
+    border-block: 1px solid var(--border);
+    background: var(--panel);
+    font: 12.5px/1.5 var(--font-sans);
+}
+
+.diff-note label {
+    overflow-wrap: anywhere;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.diff-note textarea {
+    margin-top: 6px;
+}
+
+.diff-note > div {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+@container (max-width: 320px) {
+    .changes .patch-header {
+        gap: 4px;
+        padding-inline: 8px;
+    }
+    .patch-header > svg,
+    .patch-name span {
+        display: none;
+    }
+}
+
+@media (pointer: coarse) {
+    .changes .review-toolbar button,
+    .changes .diff-layout button,
+    .changes .file-actions button {
+        min-height: 34px;
+    }
+    .changes .diff-layout button {
+        width: 34px;
+    }
+    .changes .diff-cell {
+        font-size: 13px;
+    }
+    .changes .diff-cell code,
+    .changes .diff-cell .line-anchor {
+        padding-block: 2px;
+    }
+}
+
+.patch-origin {
+    min-width: 0;
+    flex: 1;
+}
+
+.patch-origin summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.patch-origin summary::-webkit-details-marker {
+    display: none;
+}
+
+.review-tools > section > button[aria-expanded]::after,
+.patch-origin summary::after {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 5px;
+    align-self: center;
+    border: solid var(--muted);
+    border-width: 0 1.25px 1.25px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+
+.review-tools > section > button[aria-expanded="true"]::after,
+.patch-origin[open] summary::after {
+    transform: translateY(1px) rotate(225deg);
+}
+
+.patch-origin summary:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+.patch-origin pre {
+    position: absolute;
+    z-index: 2;
+    inset: calc(100% - 1px) 6px auto;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--raised);
+    box-shadow: var(--shadow-popover);
+    font: 12px/1.5 var(--diff-mono);
+    overflow-wrap: anywhere;
+}
+
+.changes .changed-text {
+    color: inherit;
+    border-radius: 2px;
+    box-decoration-break: clone;
+}
+
+.changes .diff-added .changed-text {
+    background: color-mix(in srgb, var(--addition) 28%, transparent);
+}
+
+.changes .diff-removed .changed-text {
+    background: color-mix(in srgb, var(--deletion) 28%, transparent);
+}
+
+.changes.single-review {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: row;
+    align-content: start;
+}
+
+.single-review > .file-change {
+    display: contents;
+}
+
+.single-review > *,
+.single-review > .file-change > * {
+    grid-column: 1 / -1;
+}
+
+.single-review > .review-toolbar {
+    grid-area: 1 / 2;
+    padding: 4px 8px 4px 0;
+    background: color-mix(in srgb, var(--panel) 65%, var(--canvas));
+}
+
+.single-review > .file-change > .patch-header {
+    grid-area: 1 / 1;
+    padding-right: 4px;
+}
+
+.single-review .review-toolbar > :is(.review-branch, .files-trigger) {
+    display: none;
+}
+
+.single-review .review-toolbar-end {
+    padding-left: 4px;
+    border-left: 1px solid var(--diff-rule);
+}
+
+.single-review > .review-picker {
+    display: none;
+}
+
+.single-review > .review-tools {
+    grid-row: 2;
+}
+
+.turn-scope-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 12px var(--diff-mono);
+    color: var(--text);
+}
+
+.turn-scope-files {
+    display: flex;
+    flex-direction: column;
+    max-height: 180px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    padding: 4px 8px;
+    gap: 2px;
+}
+
+.turn-scope-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 5px 8px;
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.turn-scope-file:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.turn-scope-file.is-active {
+    background: var(--surface-active);
+    color: var(--text);
+}
+
+.turn-scope-notice {
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}

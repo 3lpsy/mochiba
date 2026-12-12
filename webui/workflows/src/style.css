@@ -1,0 +1,294 @@
+/* Workflows list, history, webhooks, and editor: Obsidian Precision. */
+
+.workflow-page {
+    width: 100%;
+    max-width: 64rem;
+    min-width: 0;
+}
+
+.workflow-heading,
+.workflow-record > header,
+.workflow-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.workflow-heading,
+.workflow-record > header {
+    justify-content: space-between;
+}
+
+.workflow-heading {
+    padding-right: 32px;
+}
+
+.workflow-heading h2,
+.workflow-record h3,
+.workflow-history h4 {
+    margin: 0;
+}
+
+.workflow-heading,
+.workflow-check {
+    margin-bottom: 14px;
+}
+
+.workflow-page .workflow-check {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.workflow-check input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 auto;
+}
+
+.workflow-record {
+    border-top: 1px solid var(--border);
+    padding: 16px 0;
+    overflow-wrap: anywhere;
+}
+
+.workflow-record .workflow-meta {
+    margin: 4px 0 10px;
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.workflow-page .workflow-actions:empty {
+    display: none;
+}
+
+.workflow-history {
+    margin-top: 12px;
+}
+
+.workflow-history summary {
+    cursor: pointer;
+    padding: 6px 0;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.workflow-history pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 6px 0;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font: 12px/1.55 var(--font-mono);
+}
+
+.workflow-history details + details {
+    border-top: 1px solid var(--border);
+}
+
+.workflow-page .workflow-editor {
+    display: grid;
+    gap: 16px;
+    max-width: 44rem;
+}
+
+.workflow-editor h2,
+.workflow-editor p {
+    margin: 0;
+}
+
+.workflow-editor label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.workflow-editor input:not([type="checkbox"], [type="radio"]),
+.workflow-editor select,
+.workflow-editor textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+
+.workflow-editor fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.workflow-editor legend {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.workflow-step {
+    margin-bottom: 10px;
+    padding: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.workflow-step .workflow-actions {
+    margin-top: 8px;
+}
+
+.settings .workflow-editor {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+}
+
+.settings .workflow-editor > label,
+.settings .workflow-step label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    width: 100%;
+    margin: 0;
+}
+
+@media (max-width: 40rem) {
+    .workflow-actions button {
+        min-height: 38px;
+    }
+    .workflow-page h2 {
+        font-size: 20px;
+    }
+}
+
+.workflow-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.workflow-badge {
+    font-size: 11.5px;
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.workflow-badge.webhook-active {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+}
+
+.cron-section {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.cron-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cron-chip {
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+.cron-chip.active {
+    border-color: var(--accent);
+    color: var(--accent-bright);
+}
+
+.cron-preview {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.cron-preview.error {
+    color: var(--danger);
+}
+
+.webhook-panel {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    display: grid;
+    gap: 10px;
+}
+
+.webhook-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.webhook-panel h4,
+.webhook-panel h5 {
+    margin: 0;
+}
+
+.webhook-url-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.webhook-url,
+.webhook-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.webhook-secret-banner {
+    padding: 10px 12px;
+    border: 1px solid var(--accent);
+    display: grid;
+    gap: 8px;
+}
+
+.webhook-secret-banner pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font: 11.5px/1.5 var(--font-mono);
+}
+
+.webhook-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+}
+
+.webhook-deliveries-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+}
+
+.webhook-deliveries-table th,
+.webhook-deliveries-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.webhook-deliveries-table th {
+    color: var(--muted);
+    font-weight: 600;
+}

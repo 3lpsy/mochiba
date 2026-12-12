@@ -1,0 +1,22 @@
+[package]
+name = "mochiba-webui-component-agent-switch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-webui-model.workspace = true
+gatehouse-wire.workspace = true
+gloo-timers.workspace = true
+mochiba-webui-component-attachments.workspace = true
+mochiba-webui-component-composer-controls.workspace = true
+mochiba-webui-component-icons.workspace = true
+mochiba-webui-provider-workbench.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Document", "Element", "HtmlElement", "Window"] }
+
+[lints]
+workspace = true

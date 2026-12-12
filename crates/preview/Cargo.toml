@@ -1,0 +1,26 @@
+[package]
+name = "mochiba-preview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-telemetry.workspace = true
+gatehouse-wire.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+mochiba-accounts.workspace = true
+mochiba-http-lifecycle.workspace = true
+mochiba-state.workspace = true
+mochiba-terminal.workspace = true
+mochiba-tunnel.workspace = true
+mochiba-workspaces.workspace = true
+orch-control.workspace = true
+orch-runtime.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

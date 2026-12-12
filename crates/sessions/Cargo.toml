@@ -1,0 +1,31 @@
+[package]
+name = "mochiba-sessions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-store.workspace = true
+gatehouse-trace-context.workspace = true
+gatehouse-vault.workspace = true
+gatehouse-wire.workspace = true
+gatehouse-workspace.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+mochiba-agent-tools-store.workspace = true
+mochiba-egress-engine.workspace = true
+mochiba-networking.workspace = true
+mochiba-providers.workspace = true
+mochiba-session-links.workspace = true
+mochiba-skills.workspace = true
+mochiba-state.workspace = true
+mochiba-workers.workspace = true
+mochiba-workspaces.workspace = true
+orch-control.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "mochiba-webui-component-mermaid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["Blob", "BlobPropertyBag", "Clipboard", "Document", "Element", "HtmlAnchorElement", "Navigator", "Url", "Window"] }
+
+[lints]
+workspace = true

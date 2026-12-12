@@ -1,0 +1,130 @@
+/* Workspace identity banner and save-workspace drawer — Obsidian Precision. */
+
+.workspace-identity {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    min-width: 0;
+}
+
+.workspace-identity-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.workspace-identity-name strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.workspace-identity-name small {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.workspace-identity-menu {
+    position: relative;
+}
+
+.workspace-identity-menu > summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 18px;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+}
+
+.workspace-identity-menu > summary:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.workspace-identity-menu > summary:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+.workspace-identity-actions {
+    position: absolute;
+    right: 0;
+    top: 34px;
+    z-index: 12;
+    width: 190px;
+    padding: 6px;
+    background: var(--raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-popover);
+}
+
+.workspace-identity-actions > a,
+.workspace-identity-actions > button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.workspace-identity-actions > a:hover,
+.workspace-identity-actions > button:hover {
+    background: var(--surface-hover);
+}
+
+.workspace-keep {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.workspace-keep label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.workspace-keep input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+}
+
+.workspace-keep p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--muted);
+}
+
+.workspace-keep > div {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.workspace-identity-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    line-height: 1.5;
+    color: var(--danger);
+}

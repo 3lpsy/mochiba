@@ -1,0 +1,47 @@
+[package]
+name = "mochiba-handlers-sessions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+axum.workspace = true
+base64.workspace = true
+bytes.workspace = true
+futures-util.workspace = true
+gatehouse-conversation.workspace = true
+gatehouse-goal.workspace = true
+gatehouse-store.workspace = true
+gatehouse-wire.workspace = true
+mochiba-accounts.workspace = true
+mochiba-checkpoint.workspace = true
+mochiba-conversations.workspace = true
+mochiba-delegations.workspace = true
+mochiba-extractors.workspace = true
+mochiba-file-diff.workspace = true
+mochiba-filesystem.workspace = true
+mochiba-followups.workspace = true
+mochiba-goals.workspace = true
+mochiba-networking.workspace = true
+mochiba-providers.workspace = true
+mochiba-session-attachments.workspace = true
+mochiba-session-commands.workspace = true
+mochiba-session-images.workspace = true
+mochiba-session-links.workspace = true
+mochiba-sessions.workspace = true
+mochiba-state.workspace = true
+mochiba-terminal.workspace = true
+mochiba-workers.workspace = true
+mochiba-workspaces.workspace = true
+orch-control.workspace = true
+orch-usage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+terminal-history.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

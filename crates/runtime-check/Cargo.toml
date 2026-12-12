@@ -1,0 +1,25 @@
+[package]
+name = "mochiba-runtime-check"
+description = "Starts an exact gatehouse executable on loopback and checks health, UI, data isolation and image layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "mochiba-runtime-check"
+path = "src/main.rs"
+
+[dependencies]
+nix = { workspace = true }
+rcgen = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

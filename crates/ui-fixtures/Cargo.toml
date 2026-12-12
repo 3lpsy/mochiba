@@ -1,0 +1,21 @@
+# Typed API fixtures for local web UI previews and screenshot captures.
+[package]
+name = "mochiba-ui-fixtures"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-conversation.workspace = true
+gatehouse-goal.workspace = true
+gatehouse-wire.workspace = true
+gatehouse-workspace.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+wire-workers.workspace = true
+wire-workflows.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,175 @@
+/* Runtime capability catalog and detail view — Obsidian Precision. */
+
+.runtime-page {
+    max-width: 1000px;
+}
+
+.runtime-intro,
+.runtime-footnote {
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 76ch;
+}
+
+.runtime-page h3 {
+    margin: 22px 0 10px;
+}
+
+.runtime-list .record-link {
+    padding: 14px 12px;
+}
+
+.runtime-section {
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding: 16px 0;
+}
+
+.runtime-section > summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 6px 0;
+}
+
+.runtime-section > p {
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.runtime-detail {
+    margin-top: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+}
+
+.runtime-detail > p {
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.runtime-detail .record-details {
+    grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
+    line-height: 1.6;
+    gap: 14px 22px;
+    margin: 20px 0;
+}
+
+.runtime-detail h4 {
+    margin: 24px 0 10px;
+}
+
+.runtime-orchestrator,
+.runtime-template {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+}
+
+.runtime-template-desc {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.runtime-orchestrator-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.runtime-orchestrator-heading > span,
+.runtime-orchestrator > p {
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.runtime-host-link {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    text-align: left;
+}
+
+.runtime-host-link:hover {
+    color: var(--accent-bright);
+    background: transparent;
+}
+
+.runtime-orchestrator .capabilities {
+    gap: 6px;
+}
+
+.runtime-report-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 8px 0 10px;
+}
+
+.runtime-report-fact {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    min-width: 0;
+}
+
+.runtime-report-fact dt {
+    color: var(--muted);
+}
+
+.runtime-report-fact dd {
+    margin: 0;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.runtime-limitations {
+    margin: 6px 0 10px;
+    padding-left: 18px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.runtime-limitations li + li {
+    margin-top: 4px;
+}
+
+.runtime-report-missing {
+    margin: 6px 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.runtime-footnote {
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    .runtime-detail {
+        padding: 16px;
+    }
+    .runtime-detail .record-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+    .runtime-detail .record-details dd {
+        margin: 0 0 12px;
+    }
+    .runtime-list .record-link {
+        padding: 12px 8px;
+    }
+    .runtime-page .settings-heading {
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}

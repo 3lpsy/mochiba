@@ -1,0 +1,25 @@
+[package]
+name = "mochiba-orch-acp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+gatehouse-wire.workspace = true
+orch-acp-wire.workspace = true
+orch-driver.workspace = true
+orch-jsonl.workspace = true
+orch-runtime.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+orch-testkit.workspace = true
+
+[lints]
+workspace = true

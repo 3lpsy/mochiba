@@ -1,0 +1,259 @@
+/* Switch Agent modal dialog and conversation handoff banners — Obsidian Precision. */
+
+.agent-switch-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.agent-switch-dialog {
+    width: min(520px, 100%);
+    max-height: 85dvh;
+    overflow: auto;
+    background: var(--raised);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-dialog);
+}
+
+.agent-switch-dialog h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.agent-switch-dialog h3 {
+    margin: 18px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.agent-switch-dialog p {
+    line-height: 1.55;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+.agent-switch-dialog label {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.agent-switch-dialog select,
+.agent-switch-dialog input,
+.agent-switch-dialog textarea {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    background-color: var(--panel);
+}
+
+.agent-switch-dialog .account-picker {
+    margin: 0;
+}
+
+.agent-switch-dialog .account-picker label {
+    display: grid;
+    gap: 6px;
+}
+
+.agent-switch-dialog .account-picker select {
+    max-width: none;
+    width: 100%;
+    flex: none;
+}
+
+.agent-switch-dialog a {
+    color: var(--accent-bright);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.agent-switch-dialog a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.agent-switch-dialog details > summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.agent-switch-dialog details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.agent-switch-dialog details > summary::before {
+    content: "›";
+    color: var(--muted);
+    transition: transform 120ms ease;
+}
+
+.agent-switch-dialog details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.agent-switch-dialog .account-options {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.agent-switch-dialog dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+}
+
+.agent-switch-dialog dt {
+    color: var(--muted);
+}
+
+.agent-switch-dialog dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.agent-switch-dialog details {
+    margin: 14px 0;
+}
+
+.agent-switch-dialog pre {
+    font-size: 12px;
+    max-height: 220px;
+    overflow: auto;
+    white-space: pre-wrap;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.agent-switch-dialog small,
+.switch-notice {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.switch-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.agent-switch-dialog button,
+.agent-switch-dialog select,
+.agent-switch-dialog input {
+    min-height: 36px;
+}
+
+.agent-switch-dialog button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.agent-switch-dialog .switch-configuration {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.switch-target {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.previous-agent-choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 6px 0;
+}
+
+.switch-permission-warning {
+    padding: 10px 12px;
+    background: var(--warning-soft);
+    border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+    border-left: 3px solid var(--warning);
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
+    color: var(--text);
+}
+
+.conversation-history {
+    flex: none;
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.conversation-history > details > summary {
+    padding: 4px 0;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.conversation-history .transcript {
+    max-height: 320px;
+    overflow: auto;
+}
+
+.agent-transition {
+    padding: 8px 24px;
+    font-size: 12.5px;
+    background: var(--accent-soft);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    color: var(--text);
+}
+
+.agent-transition.error {
+    background: var(--danger-soft);
+    border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+    color: var(--danger);
+}
+
+@media (max-width: 760px) {
+    .agent-switch-backdrop {
+        padding: 12px;
+    }
+    .agent-switch-dialog {
+        padding: 18px;
+        max-height: 90dvh;
+    }
+    .agent-switch-dialog dl {
+        grid-template-columns: 1fr;
+    }
+    .agent-switch-dialog dd {
+        text-align: left;
+    }
+    .conversation-history {
+        padding: 8px 14px;
+    }
+}

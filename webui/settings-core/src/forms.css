@@ -1,0 +1,391 @@
+/* Settings forms, record detail pages, tabs, and modals — Obsidian Precision. */
+
+.settings form,
+.settings :is(.management-fields, .profile-fields, .fields-grid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px 20px;
+    min-width: 0;
+}
+
+.settings form {
+    margin: 16px 0;
+    padding: 18px 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+}
+
+.settings :is(.management-fields, .profile-fields, .fields-grid),
+.settings form > fieldset,
+.settings :is(.management-fields, .profile-fields) > fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.settings form p {
+    margin: 0;
+}
+
+.settings form > :is(p, small, h3, details, .settings-actions, [role="alert"], [role="status"]) {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.settings form > button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+/* Preserve exact top/height alignment on paired inputs and selects (e.g. Account name + Account provider) */
+.settings :is(form, .management-fields, .profile-fields, .fields-grid) > label:has(> input, > select):not(.check) {
+    align-self: stretch;
+    justify-content: flex-end;
+}
+
+.settings label:not(.check) > input:not([type="checkbox"], [type="radio"]),
+.settings label > select {
+    height: 36px;
+}
+
+.settings label > textarea {
+    line-height: 1.5;
+}
+
+.settings input[type="checkbox"],
+.settings input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--accent);
+}
+
+.settings input:disabled + span {
+    opacity: 0.5;
+}
+
+.settings label.check {
+    min-height: 32px;
+    gap: 10px;
+    padding: 4px 0;
+    align-items: center;
+}
+
+.settings legend {
+    padding: 0;
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.settings .choice-list {
+    display: grid;
+    gap: 4px;
+}
+
+.settings .choice-list label.check {
+    border-bottom: 1px solid var(--border);
+    min-height: 36px;
+    padding: 7px 0;
+}
+
+.settings .choice-row small {
+    display: block;
+    color: var(--muted);
+    margin-top: 2px;
+    font-size: 12.5px;
+}
+
+.settings .profile-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    min-width: 0;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: thin;
+}
+
+.settings .profile-tabs button {
+    flex: 0 0 auto;
+    padding: 8px 4px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--muted);
+    background: transparent;
+    white-space: nowrap;
+}
+
+.settings .profile-tabs button:hover {
+    color: var(--text);
+    background: transparent;
+}
+
+.settings .profile-tabs button[aria-selected="true"] {
+    color: var(--text);
+    background: transparent !important;
+    border-color: transparent !important;
+    border-bottom-color: var(--accent) !important;
+}
+
+.settings .profile-panel {
+    min-width: 0;
+}
+
+.settings .profile-panel[hidden] {
+    display: none;
+}
+
+.settings form .settings-actions {
+    padding-top: 4px;
+}
+
+.settings .record-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-right: 32px;
+}
+
+.settings .record-details {
+    display: grid;
+    grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+    gap: 10px 20px;
+    padding: 14px 0;
+    margin: 16px 0;
+    border-block: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.settings .record-details dt {
+    color: var(--muted);
+}
+
+.settings .record-details dd {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.settings .record-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    display: block;
+}
+
+.settings .record-row:first-child {
+    border-top: 1px solid var(--border);
+}
+
+.settings .record-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+    padding: 11px 8px;
+    text-align: left;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+}
+
+.settings .record-link:hover {
+    background: var(--surface-hover);
+}
+
+.settings .record-link strong {
+    display: block;
+    font-weight: 500;
+    font-size: 13.5px;
+}
+
+.settings .record-link small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-line;
+}
+
+.settings .record-chevron {
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.settings .record-source {
+    padding: 12px 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Positioned concept info button — replaces legacy float: right */
+.settings .settings-concept-info {
+    position: absolute;
+    top: 30px;
+    right: clamp(20px, 3vw, 48px);
+    z-index: 2;
+}
+
+.settings .enrollment {
+    padding-top: 16px;
+}
+
+.settings .enrollment summary {
+    padding: 5px 0;
+}
+
+.settings .record-page > details {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.settings .capabilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.settings .capability {
+    padding: 3px 9px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+}
+
+.settings .runtime-limitations {
+    margin: 10px 0 12px;
+    padding-left: 18px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.settings .runtime-limitations li + li {
+    margin-top: 4px;
+}
+
+.settings .secret-binding {
+    margin: 12px 0;
+    padding: 14px 0;
+    border-block: 1px solid var(--border);
+}
+
+.settings .secret-binding .fields-grid {
+    margin-top: 12px;
+}
+
+.settings .secret-binding strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.settings .profile-duplicate-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.settings .profile-duplicate-dialog {
+    width: min(520px, 100%);
+    padding: 24px;
+    background: var(--raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-dialog);
+}
+
+.settings .profile-duplicate-dialog form {
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.settings .agent-tools-profile-tab {
+    display: grid;
+    gap: 16px;
+}
+
+.settings .agent-tools-profile-tab fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.settings .agent-tools-governance-section {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.settings .agent-tools-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.settings .agent-tools-table th,
+.settings .agent-tools-table td {
+    text-align: left;
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.settings .agent-tools-table th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+@container settings (max-width: 700px) {
+    .settings form,
+    .settings :is(.management-fields, .profile-fields, .fields-grid) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+    .settings .profile-tabs {
+        gap: 10px;
+    }
+    .settings .settings-concept-info {
+        top: 20px;
+        right: 16px;
+    }
+}
+
+@container settings (max-width: 460px) {
+    .settings .record-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3px;
+    }
+    .settings .record-details dd + dt {
+        margin-top: 8px;
+    }
+}

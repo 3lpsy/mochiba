@@ -1,0 +1,32 @@
+[package]
+name = "mochiba-vault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mochiba-private-files.workspace = true
+secret-providers.workspace = true
+gatehouse-store.workspace = true
+gatehouse-wire.workspace = true
+orch-runtime.workspace = true
+orch-secrets.workspace = true
+aes-gcm.workspace = true
+getrandom = { workspace = true }
+zeroize = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+libc = { workspace = true }
+nix = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,12 @@
+[package]
+name = "mochiba-webui-component-icons"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+
+[lints]
+workspace = true

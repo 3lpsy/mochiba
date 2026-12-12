@@ -1,0 +1,17 @@
+[package]
+name = "mochiba-goal-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatehouse-goal.workspace = true
+gatehouse-store.workspace = true
+gatehouse-wire.workspace = true
+mochiba-state.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

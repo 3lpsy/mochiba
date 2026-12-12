@@ -1,0 +1,20 @@
+[package]
+name = "mochiba-orch-podman"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+gatehouse-wire.workspace = true
+orch-docker.workspace = true
+orch-runtime.workspace = true
+orch-secrets.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

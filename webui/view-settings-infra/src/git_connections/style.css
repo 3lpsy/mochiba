@@ -1,0 +1,78 @@
+/* Git connections table, form, and clone panel: Obsidian Precision. */
+
+.settings .git-conn-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 14px;
+    border: 1px solid var(--border);
+}
+
+.settings .git-conn-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: left;
+}
+
+.settings .git-conn-table th,
+.settings .git-conn-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.settings .git-conn-table th {
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--panel);
+    white-space: nowrap;
+}
+
+.settings .git-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.settings .git-repo-cell {
+    max-width: 22rem;
+    overflow-wrap: anywhere;
+}
+
+.settings .git-tag {
+    display: inline-block;
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.settings .git-row-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.settings .git-clone-panel {
+    margin: 14px 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.settings .git-clone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.settings .git-clone-header h3,
+.settings .git-clone-header p {
+    margin: 0;
+}
+
+.settings .git-conn-form,
+.settings .git-clone-form {
+    max-width: 780px;
+}

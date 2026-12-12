@@ -1,0 +1,26 @@
+[package]
+name = "mochiba-http-lifecycle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+axum.workspace = true
+gatehouse-telemetry.workspace = true
+hyper.workspace = true
+hyper-util = { workspace = true, features = ["server-auto", "service", "tokio"] }
+mochiba-errors.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+bytes.workspace = true
+futures-util.workspace = true
+opentelemetry.workspace = true
+opentelemetry_sdk.workspace = true
+reqwest.workspace = true
+
+[lints]
+workspace = true

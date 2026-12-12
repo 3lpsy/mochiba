@@ -1,0 +1,12 @@
+[package]
+name = "mochiba-compose-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

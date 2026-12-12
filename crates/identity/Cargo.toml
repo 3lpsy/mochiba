@@ -1,0 +1,34 @@
+[package]
+name = "mochiba-identity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mochiba-private-files.workspace = true
+base64.workspace = true
+gatehouse-wire.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+libc.workspace = true
+nix.workspace = true
+rcgen = { workspace = true, features = ["x509-parser"] }
+rustls.workspace = true
+rustls-pemfile.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tonic.workspace = true
+uuid.workspace = true
+x509-parser = { workspace = true, features = ["verify"] }
+zeroize.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+tokio-rustls.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,45 @@
+[package]
+name = "mochiba-gateway"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+test-support = []
+
+[dependencies]
+gatehouse-telemetry.workspace = true
+gatehouse-trace-context.workspace = true
+futures-util.workspace = true
+gatehouse-identity.workspace = true
+gatehouse-store.workspace = true
+gatehouse-vault.workspace = true
+gatehouse-wire.workspace = true
+mochiba-agent-tools.workspace = true
+mochiba-agent-tools-store.workspace = true
+mochiba-conversations.workspace = true
+mochiba-editor.workspace = true
+mochiba-egress-engine.workspace = true
+mochiba-enrollment.workspace = true
+mochiba-filesystem.workspace = true
+mochiba-guards.workspace = true
+mochiba-preview.workspace = true
+mochiba-session-attachments.workspace = true
+mochiba-session-events.workspace = true
+mochiba-skills.workspace = true
+mochiba-state.workspace = true
+mochiba-terminal.workspace = true
+mochiba-workspaces.workspace = true
+orch-control.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio-stream.workspace = true
+tokio.workspace = true
+tonic-prost.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

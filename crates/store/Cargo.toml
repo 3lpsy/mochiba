@@ -1,0 +1,27 @@
+[package]
+name = "mochiba-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+queries-threads.workspace = true
+gatehouse-wire.workspace = true
+gatehouse-orm.workspace = true
+gatehouse-migrations.workspace = true
+gatehouse-trace-context.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

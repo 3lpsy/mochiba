@@ -1,0 +1,6 @@
+# The compiler CI builds with (`.forgejo/ci.toml` `[rust] compiler`); move both together.
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

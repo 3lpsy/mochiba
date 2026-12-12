@@ -1,0 +1,15 @@
+[package]
+name = "mochiba-routes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+axum.workspace = true
+mochiba-handlers.workspace = true
+mochiba-handlers-sessions.workspace = true
+mochiba-state.workspace = true
+
+[lints]
+workspace = true

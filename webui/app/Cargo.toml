@@ -1,0 +1,59 @@
+[package]
+name = "mochiba-webui-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+default-run = "gatehouse-webui"
+
+[[example]]
+name = "rum_error_bridge"
+path = "examples/rum_error_bridge.rs"
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "rum-error-harness"
+path = "src/bin/rum_error_harness.rs"
+required-features = ["rum-error-harness"]
+
+[features]
+rum-error-harness = []
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-webui-logging.workspace = true
+gatehouse-webui-model.workspace = true
+gatehouse-webui-provider-rum.workspace = true
+gatehouse-webui-settings.workspace = true
+gatehouse-wire.workspace = true
+gloo-timers.workspace = true
+hex.workspace = true
+js-sys.workspace = true
+mochiba-webui-appearance.workspace = true
+mochiba-webui-command-palette.workspace = true
+mochiba-webui-component-agent-switch.workspace = true
+mochiba-webui-component-attachments.workspace = true
+mochiba-webui-component-composer.workspace = true
+mochiba-webui-component-composer-mentions.workspace = true
+mochiba-webui-component-files.workspace = true
+mochiba-webui-component-icons.workspace = true
+mochiba-webui-component-panel-resize.workspace = true
+mochiba-webui-component-requests.workspace = true
+mochiba-webui-component-session-tools.workspace = true
+mochiba-webui-component-transcript.workspace = true
+mochiba-webui-component-workbench-chrome.workspace = true
+mochiba-webui-provider-api.workspace = true
+mochiba-webui-provider-workbench.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["Document", "Element", "HtmlElement", "Location", "MessageEvent", "Navigator", "PushManager", "PushSubscription", "ServiceWorkerContainer", "ServiceWorkerRegistration", "Window"] }
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "gatehouse-webui"
+path = "src/main.rs"

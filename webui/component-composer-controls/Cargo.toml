@@ -1,0 +1,21 @@
+[package]
+name = "mochiba-webui-component-composer-controls"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+gatehouse-webui-api.workspace = true
+gatehouse-wire.workspace = true
+gloo-timers.workspace = true
+mochiba-webui-component-icons.workspace = true
+mochiba-webui-provider-workbench.workspace = true
+mochiba-webui-settings-core.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Document", "DomRect", "Element", "HtmlDialogElement", "HtmlElement", "Window"] }
+
+[lints]
+workspace = true

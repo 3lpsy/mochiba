@@ -1,0 +1,25 @@
+[package]
+name = "mochiba-orch-filesystem"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+gatehouse-wire.workspace = true
+hex.workspace = true
+ignore.workspace = true
+libc.workspace = true
+mochiba-checkpoint.workspace = true
+nix = { workspace = true, features = ["fs", "user"] }
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
